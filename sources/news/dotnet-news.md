@@ -93,12 +93,89 @@ Runtime Async includes several performance improvements:
 - <strong>ARM64 `Vector<T>` by reference for SVE:</strong> When the runtime is compiled with ARM SVE support, `Vector<T>` values are passed by reference rather than by value, aligning with the ARM calling convention for scalable types and enabling better code generation for SVE-intensive code.
 
 #### Constant-folding SequenceEqual
+The JIT can now fold a `string.Equals` or `ReadOnlySpan<T>.SequenceEqual` call whose operands are both compile-time constants, replacing the byte-by-byte comparison with the constant `true` or `false` result. This matters most after inlining, when a caller passes another literal to a helper that compares against a known string. When `IsAdmin` is inlined into a caller that passes "Guest", the JIT sees `"Guest" == "Admin"` and folds it to `false`:
+
+```csharp
+static bool IsAdmin(string role) => role == "Admin";
+```
+
+The optimization applies to string literals, `const string` fields, and UTF-8 literals (for example, `"PNG"u8`).
 
 #### Devirtualization improvements
+The JIT can now devirtualize generic virtual methods, including non-shared generic virtual methods and shared generic virtual methods that don't require a runtime lookup. Default interface methods declared on generic interfaces can now be devirtualized as well.
+
+In addition, the result of `Activator.CreateInstance<T>()` is now treated as having an exact type, allowing the JIT to devirtualize subsequent calls made on the returned object.
+
+These improvements unlock further downstream optimizations such as inlining and constant folding, reducing runtime dispatch overhead and improving performance. For example:
+
+```csharp
+IfaceGeneric<string> caller = new Caller<string>();
+Iface obj = Activator.CreateInstance<Impl>();
+caller.DefaultImpl(obj, "test"); // Can be optimized down to Console.WriteLine("test")
+
+interface Iface
+{
+    void GenericMethod<T>(T value);
+}
+
+interface IfaceGeneric<T>
+{
+    void DefaultImpl(Iface obj, T value) => obj.GenericMethod(value);
+}
+
+class Impl : Iface
+{
+    public void GenericMethod<T>(T value) => Console.WriteLine(value);
+}
+
+class Caller<T> : IfaceGeneric<T>
+{
+}
+```
+
+Here the JIT can determine the exact implementation behind both interface calls, devirtualize them, inline through the call chain, and ultimately fold the code down to the equivalent of `Console.WriteLine("test")`.
 
 #### Eliminating bounds checks after an empty-span guard
+The JIT now picks up the `length != 0` assertion from an empty-span check and uses it to prove the bounds check on the first element succeeds:
+
+```csharp
+if (!span.IsEmpty && span[0] == value)
+{
+    // The bounds check on span[0] is now eliminated.
+}
+```
 
 #### Redundant branch and test elimination
+When an outer predicate is already implied by an inner branch, the JIT now removes the redundant outer check. Similarly, when code assigns a value in a conditional and then immediately tests it, the second test is eliminated:
+
+```csharp
+if (x > 0)
+{
+    if (x > 1) S();  // The outer x > 0 check is folded away.
+}
+
+int y = condition ? 1 : 2;
+if (y == 1) A(); else B();  // The y == 1 test is eliminated;
+                             // each branch of the ternary goes directly to A() or B().
+```
+
+These optimizations are most visible after inlining, where guards from different methods land in the same compiled body.
+
 
 ### WebAssembly improvements
 
+
+#### Browser and WebAssembly Improvements:
+- **WebCIL payload loading:** The runtime can now load WebCIL payloads directly, improving compatibility with browser-based deployment scenarios.
+- **Better debugging symbols:** Symbol and stack trace quality for WebAssembly debugging has improved, making it easier to diagnose issues in browser-hosted .NET apps.
+- **`float[]`, `Span<float>`, and `ArraySegment<float>` marshaling:** `float[]`, `Span<float>`, and `ArraySegment<float>` are now marshaled more directly across JavaScript boundaries, reducing overhead for interop-heavy code.
+
+#### CoreCLR-on-WebAssembly Improvements:
+- **WebCIL V1 is the default for CoreCLR WASM builds:** The shared WebCIL header gains a `TableBase` field (28 → 32 bytes). Both Mono and CoreCLR readers accept V0 and V1. Crossgen2's `WasmObjectWriter` produces V1 directly, and CoreCLR-flavored WASM SDK builds default `WasmWebcilVersion` to `V1`.
+- **Native re-link works for CoreCLR WASM apps:** A full Emscripten-based pipeline replaces the previous stub targets. Re-linking `dotnet.native.wasm` from the runtime pack and including custom native code via `NativeFileReference` now works.
+- **JavaScript minification in Release builds:** Browser CoreCLR Release builds ship minified JavaScript.
+- **NativeAOT publish for WASM no longer drops package satellites:** Satellite assemblies from NuGet packages are now passed to ILC and pruned from the publish output, fixing localization for AOT-published apps that depend on packages such as `System.CommandLine`.
+
+## [SDK News](https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/sdk)
+
+### SDK footprint
