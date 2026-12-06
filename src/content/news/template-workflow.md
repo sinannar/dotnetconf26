@@ -2,6 +2,7 @@
 title: Keep notes and presentation separate
 summary: Curate what you publish and keep local source notes out of the generated site.
 category: Working safely
+draft: true
 published: 2026-01-01
 status: Example
 links:

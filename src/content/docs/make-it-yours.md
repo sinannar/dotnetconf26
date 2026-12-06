@@ -2,6 +2,7 @@
 title: Share with GitHub Pages
 summary: Enable GitHub Actions as the Pages source, then deploy your approved presentation.
 category: Step 3
+draft: true
 order: 3
 takeaway: In Settings → Pages, select GitHub Actions; then push to the default branch and check the deployment.
 reveals:

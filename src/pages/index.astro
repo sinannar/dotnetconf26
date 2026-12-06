@@ -12,6 +12,31 @@ const docs = (await getCollection('docs'))
   .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
 const news = (await getCollection('news'))
   .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+const sceneVisual = (body: string) => {
+  const blocks = [...body.matchAll(/```([^\n]*)\n([\s\S]*?)```/g)]
+    .map((match) => ({ language: match[1].trim(), code: match[2].trimEnd() }));
+  const actions = [...body.matchAll(/^\d+\.\s+(.+)$/gm)]
+    .map((match) => match[1]
+      .replace(/\[([^\]]+)]\([^)]+\)/g, '$1')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .trim())
+    .filter(Boolean);
+  const intro = body.split('```')[0]
+    .replace(/^#{1,6}\s+.*$/gm, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  const api = body.match(/\.(WithTerminal|WithRepl)\(\)/)?.[0];
+  const points = [...body.matchAll(/^- (.+)$/gm)]
+    .map((match) => match[1]
+      .replace(/\[([^\]]+)]\([^)]+\)/g, '$1')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .trim())
+    .filter(Boolean)
+    .slice(0, 6);
+  return { api, blocks, actions, intro, points };
+};
 const contentScenes = selectDeck([
   ...docs.map((doc) => ({
     id: `docs-${doc.id}`,
@@ -31,6 +56,7 @@ const contentScenes = selectDeck([
     notes: doc.data.speakerNotes,
     reveals: doc.data.reveals,
     image: doc.data.image,
+    visual: sceneVisual(doc.body ?? ''),
     source: 'Docs',
   })),
   ...news.map((item) => ({
@@ -51,6 +77,7 @@ const contentScenes = selectDeck([
     notes: item.data.speakerNotes,
     reveals: item.data.reveals,
     image: item.data.image,
+    visual: sceneVisual(item.body ?? ''),
     source: 'News',
   })),
 ], siteConfig.presentation);
@@ -61,6 +88,12 @@ const sections = [...new Set(contentScenes.map((scene) => scene.section))]
   }));
 const highlights = contentScenes.filter((scene) => scene.featured);
 const emptyNotes = { talkingPoints: [], technicalDetails: [], transition: '' };
+const matrixGlyphs = '01.<>AZURE.NET/\\';
+const matrixColumns = Array.from({ length: 26 }, (_, column) =>
+  Array.from({ length: 28 }, (_, row) =>
+    matrixGlyphs[(column * 11 + row * 7 + row * column) % matrixGlyphs.length],
+  ).join('\n'),
+);
 const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[]; transition?: string }) => ({
   talkingPoints: notes?.talkingPoints ?? [],
   technicalDetails: notes?.technicalDetails ?? [],
@@ -79,6 +112,13 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
     <a class="skip-link" href="#keynote-stage">Skip to presentation</a>
     <div class="keynote-shell">
       <main id="keynote-stage" class="keynote-stage" aria-label="Presentation" tabindex="-1">
+        <div class="matrix-rain" aria-hidden="true">
+          {matrixColumns.map((column, index) => (
+            <span style={`--matrix-delay:${-(index * 1.7)}s;--matrix-duration:${18 + (index % 8) * 2}s;--matrix-opacity:${0.34 + (index % 5) * 0.08}`}>
+              {column}
+            </span>
+          ))}
+        </div>
         <section
           class="scene scene-opening"
           data-scene="home"
@@ -91,6 +131,11 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
         >
           <div class="scene-inner">
             <p class="scene-kicker">A presentation by {siteConfig.author}</p>
+            <div class="opening-brands" aria-label=".NET and Aspire">
+              <img class="brand-badge" src={withBase('/brands/dotnet-logo.png')} alt=".NET" />
+              <span class="brand-join" aria-hidden="true">+</span>
+              <img class="brand-badge" src={withBase('/brands/aspire-logo.svg')} alt="Aspire" />
+            </div>
             <h1 class="opening-title">{siteConfig.title}</h1>
             <p class="opening-subtitle">{siteConfig.tagline}</p>
             <p class="opening-presenter" data-presenter-details></p>
@@ -142,12 +187,22 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                   const summaries = section.scenes.slice(0, 2).map((scene) => scene.title);
                   return (
                     <button
-                      class="overview-card section-card"
+                      class:list={[
+                        'overview-card',
+                        'section-card',
+                        section.name === '.NET 11' ? 'section-dotnet' : section.name === 'Aspire 17' ? 'section-aspire' : '',
+                      ]}
                       type="button"
                       data-jump-scene={firstScene.id}
                       aria-label={`Jump to ${section.name}`}
                     >
-                      <span class="card-index">{String(index + 1).padStart(2, '0')}</span>
+                      {section.name === '.NET 11' ? (
+                        <img class="card-brand-icon" src={withBase('/brands/dotnet-logo.png')} alt="" />
+                      ) : section.name === 'Aspire 17' ? (
+                        <img class="card-brand-icon" src={withBase('/brands/aspire-logo.svg')} alt="" />
+                      ) : (
+                        <span class="card-index brand-card-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                      )}
                       <span class="card-type">{section.scenes.length} {section.scenes.length === 1 ? 'story' : 'stories'}</span>
                       <span class="card-title">{section.name}</span>
                       <span class="card-description">{summaries.join(' · ')}{section.scenes.length > 2 ? ` · +${section.scenes.length - 2} more` : ''}</span>
@@ -185,7 +240,11 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
               <div class="overview-grid highlight-grid">
                 {highlights.map((scene, index) => (
                   <button
-                    class="overview-card highlight-card"
+                    class:list={[
+                      'overview-card',
+                      'highlight-card',
+                      scene.section === '.NET 11' ? 'section-dotnet' : scene.section === 'Aspire 17' ? 'section-aspire' : '',
+                    ]}
                     type="button"
                     data-jump-scene={scene.id}
                     aria-label={`Jump to featured ${scene.source.toLowerCase()}: ${scene.title}`}
@@ -208,40 +267,101 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
         </section>
 
         {contentScenes.map((scene) => (
-          <section
-            class:list={['scene', 'scene-content', scene.source === 'Docs' ? 'scene-doc' : 'scene-news']}
-            data-scene={scene.id}
-            data-section={scene.section}
-            data-kind={scene.kind}
-            data-summary={scene.summary}
-            data-featured={String(scene.featured)}
-            data-notes={JSON.stringify(notesFor(scene.notes))}
-            aria-label={scene.title}
-          >
-            <div class="scene-inner">
-              <div class="scene-copy">
-                <p class="scene-kicker">{scene.type} <span aria-hidden="true">·</span> {scene.category}{scene.meta && ` · ${scene.meta}`}</p>
-                <h2>{scene.title}</h2>
-                <p class="scene-summary">{scene.summary}</p>
-                {scene.reveals.length > 0 && (
-                  <ul class="scene-reveals" aria-label="Key points">
-                    {scene.reveals.map((reveal) => <li data-reveal>{reveal}</li>)}
-                  </ul>
-                )}
-                {scene.detail && <div class="scene-detail"><span>{scene.source === 'Docs' ? 'Keep in mind' : 'Status'}</span><p>{scene.detail}</p></div>}
-                <a class="text-link" href={scene.href}>{scene.link} <span aria-hidden="true">↗</span></a>
-              </div>
-              {scene.image ? <AttributedImage image={scene.image} /> : (
-                <div class:list={['content-visual', scene.source === 'Docs' ? 'content-visual-doc' : 'content-visual-news']} aria-hidden="true">
-                  <span class="visual-orbit orbit-one"></span>
-                  <span class="visual-orbit orbit-two"></span>
-                  <span class="visual-glyph">{scene.source === 'Docs' ? '↗' : '✳'}</span>
-                  <span class="visual-label">{scene.category}</span>
+            <section
+              class:list={[
+                'scene',
+                'scene-content',
+                scene.source === 'Docs' ? 'scene-doc' : 'scene-news',
+                scene.section === '.NET 11' ? 'theme-dotnet' : scene.section === 'Aspire 17' ? 'theme-aspire' : '',
+              ]}
+              data-scene={scene.id}
+              data-section={scene.section}
+              data-kind={scene.kind}
+              data-summary={scene.summary}
+              data-featured={String(scene.featured)}
+              data-notes={JSON.stringify(notesFor(scene.notes))}
+              aria-label={scene.title}
+            >
+              <div class="scene-inner">
+                <div class="scene-copy">
+                  <p class="scene-kicker scene-brand-kicker">
+                    <img
+                      class="brand-chip"
+                      src={withBase(scene.section === '.NET 11' ? '/brands/dotnet-logo.png' : '/brands/aspire-logo.svg')}
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    <span>{scene.type} <span aria-hidden="true">·</span> {scene.category}{scene.meta && ` · ${scene.meta}`}</span>
+                  </p>
+                  <h2>{scene.title}</h2>
+                  <p class="scene-summary">{scene.summary}</p>
+                  {scene.reveals.length > 0 && (
+                    <ul class="scene-reveals" aria-label="Key points">
+                      {scene.reveals.map((reveal) => <li data-reveal>{reveal}</li>)}
+                    </ul>
+                  )}
+                  {scene.detail && <div class="scene-detail"><span>{scene.source === 'Docs' ? 'Keep in mind' : 'Status'}</span><p>{scene.detail}</p></div>}
+                  <a class="text-link" href={scene.href}>{scene.link} <span aria-hidden="true">↗</span></a>
+                  {scene.image && scene.visual.blocks.length > 0 && scene.visual.actions.length > 0 && (
+                    <div class="scene-story-left">
+                      <div class="scene-story-stage scene-story-intro" data-story-stage="0">
+                        <p class="scene-evidence-label">What it enables</p>
+                        {scene.visual.api && <code class="scene-api-call">{scene.visual.api}</code>}
+                        <p>{scene.visual.intro}</p>
+                      </div>
+                      <div class="scene-story-stage scene-story-setup" data-story-stage="1" data-reveal hidden>
+                        <p class="scene-evidence-label">Run the setup</p>
+                        <div class="scene-code-list">
+                          {scene.visual.blocks.map((block) => (
+                            <div class="scene-code-block">
+                              <span>{block.language || 'Code'}</span>
+                              <pre><code>{block.code}</code></pre>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div class="scene-story-stage scene-story-workflow" data-story-stage="2" data-reveal hidden>
+                        <p class="scene-evidence-label">Try the workflow</p>
+                        <ol class="scene-story-actions">
+                          {scene.visual.actions.map((action) => <li>{action}</li>)}
+                        </ol>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          </section>
-        ))}
+                <div class:list={['scene-material', scene.image && scene.visual.blocks.length > 0 && 'scene-material-has-code']}>
+                  {scene.image && scene.visual.blocks.length > 0 && scene.visual.actions.length > 0 ? (
+                    <div class="scene-story" aria-label={`Story for ${scene.title}`}>
+                      <div class="scene-story-stage scene-story-image" data-story-stage="3" data-reveal hidden>
+                        <AttributedImage image={scene.image} />
+                      </div>
+                    </div>
+                  ) : scene.image ? (
+                    <AttributedImage image={scene.image} />
+                  ) : (
+                    <div class:list={['scene-evidence', scene.image && 'scene-evidence-compact']} tabindex="0" aria-label={`Evidence for ${scene.title}`}>
+                      <p class="scene-evidence-label">{scene.visual.blocks.length ? 'Code and commands' : 'Key source points'}</p>
+                      {scene.visual.blocks.length > 0 && (
+                        <div class="scene-code-list">
+                          {scene.visual.blocks.map((block) => (
+                            <div class="scene-code-block">
+                              <span>{block.language || 'Code'}</span>
+                              <pre><code>{block.code}</code></pre>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {scene.visual.points.length > 0 && (
+                        <ul class="scene-source-points">
+                          {scene.visual.points.map((point) => <li>{point}</li>)}
+                        </ul>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </section>
+          ))}
       </main>
       <nav class="keynote-controls" aria-label="Presentation controls" hidden>
         <div class="control-breadcrumb">

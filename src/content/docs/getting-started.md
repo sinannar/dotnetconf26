@@ -2,6 +2,7 @@
 title: Create your repository
 summary: On github.com/sinannar/presentation, select “Use this template” to create your own repository.
 category: Step 1
+draft: true
 order: 1
 takeaway: Open a Codespace or clone your copy and run the local preview.
 featured: true

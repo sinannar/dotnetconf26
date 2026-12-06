@@ -2,6 +2,7 @@
 title: Build your story with agents
 summary: Ask agents to research your topic, review the evidence, and adapt this existing keynote.
 category: Step 2
+draft: true
 order: 2
 takeaway: Review the outline, then shape the content, theme, styling, and animations together.
 featured: true

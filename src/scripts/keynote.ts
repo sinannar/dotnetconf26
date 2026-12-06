@@ -64,6 +64,14 @@ if (scenes.length && controls && dialog && previous && next && sceneLabel && cou
     scenes.forEach((scene, i) => {
       scene.hidden = i !== position.index;
       revealElements[i].forEach((element, step) => { element.hidden = step >= position.step; });
+      const storyStages = [...scene.querySelectorAll<HTMLElement>('[data-story-stage]')];
+      if (storyStages.length) {
+        storyStages.forEach((element) => {
+          element.hidden = Number(element.dataset.storyStage) > position.step;
+        });
+        const story = scene.querySelector<HTMLElement>('.scene-story');
+        if (story) story.scrollTop = 0;
+      }
     });
     sceneLabel.textContent = sceneName(scenes[position.index]);
     count.textContent = `${position.index + 1} / ${scenes.length}` +
@@ -162,7 +170,7 @@ if (scenes.length && controls && dialog && previous && next && sceneLabel && cou
         dialogOpen: modalOpen(),
         modified: event.altKey || event.ctrlKey || event.metaKey,
         editing: !!(element?.isContentEditable || element?.closest('input, textarea, select')),
-        interactive: !!element?.closest('button, a'),
+        interactive: !!element?.closest('button, a, [tabindex]:not([tabindex="-1"])'),
         shift: event.shiftKey,
       });
       if (!action) return;
