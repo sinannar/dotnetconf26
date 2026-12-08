@@ -1,5 +1,7 @@
 .js [data-reveal][hidden] { display: none !important; }
 .keynote-preview .keynote-controls { display: none !important; }
+.keynote-preview, .keynote-preview body { overflow: hidden; scrollbar-width: none; }
+.keynote-preview ::-webkit-scrollbar { display: none; }
 .keynote-blackout {
   position: fixed;
   inset: 0;

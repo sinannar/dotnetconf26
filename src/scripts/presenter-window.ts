@@ -18,6 +18,16 @@ export function initializePresenterWindow(): void {
   const home = document.querySelector<HTMLButtonElement>('#presenter-home')!;
   const previous = document.querySelector<HTMLButtonElement>('#presenter-previous')!;
   const next = document.querySelector<HTMLButtonElement>('#presenter-next')!;
+  // Previews render the deck at a projector-sized viewport and scale down, so they match the audience view.
+  const previewWidth = 1920;
+  const fitPreviews = () => document.querySelectorAll<HTMLElement>('.presenter-frame').forEach((container) => {
+    if (container.clientWidth) container.style.setProperty('--preview-scale', String(container.clientWidth / previewWidth));
+  });
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(fitPreviews);
+    document.querySelectorAll<HTMLElement>('.presenter-frame').forEach((container) => observer.observe(container));
+  }
+  fitPreviews();
   let started = Date.now();
   const tick = () => { const seconds = Math.max(0, Math.floor((Date.now() - started) / 1000)); timer.textContent = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`; };
   const clock = window.setInterval(tick, 1000);
@@ -31,6 +41,7 @@ export function initializePresenterWindow(): void {
   };
   const showSidebar = (view: 'notes' | 'map') => {
     notesView.hidden = view !== 'notes'; mapView.hidden = view !== 'map';
+    if (view === 'map') map.querySelector<HTMLElement>('button[aria-current="true"]')?.scrollIntoView?.({ block: 'center' });
     notesTab.setAttribute('aria-pressed', String(view === 'notes'));
     mapTab.setAttribute('aria-pressed', String(view === 'map'));
   };
@@ -61,30 +72,60 @@ export function initializePresenterWindow(): void {
     if (action === 'map' || action === 'notes') { event.preventDefault(); showSidebar(action); return; }
     if (connected) { event.preventDefault(); send({ type: action }); }
   });
+  // Move an already loaded preview in place; reloading it would briefly flash the home scene.
+  const showPreview = (target: HTMLIFrameElement, url: string) => {
+    try {
+      const view = target.contentWindow;
+      if (target.dataset.loaded === 'true' && view && view.location.pathname === new URL(url).pathname) {
+        if (view.location.href !== url) { view.history.replaceState(null, '', url); view.dispatchEvent(new Event('hashchange')); }
+        return;
+      }
+    } catch { /* Fall back to loading the address. */ }
+    if (target.getAttribute('src') !== url) { target.dataset.loaded = 'false'; target.src = url; }
+  };
+  [frame, nextFrame].forEach((target) => target.addEventListener('load', () => { if (target.getAttribute('src')) target.dataset.loaded = 'true'; }));
   let mapSignature = '';
   const render = (state: PresenterState, path: string) => {
     const url = previewUrl(path, state.id, state.step, location.origin);
     const nextUrl = state.nextId ? previewUrl(path, state.nextId, state.nextStep, location.origin) : null;
     if (!url || (state.nextId && !nextUrl)) { disconnected('Invalid presentation preview address.'); return; }
-    if (frame.src !== url) frame.src = url;
+    showPreview(frame, url);
     nextFrameContainer.hidden = !nextUrl;
-    if (nextUrl && nextFrame.src !== nextUrl) nextFrame.src = nextUrl;
-    if (!nextUrl) nextFrame.removeAttribute('src');
+    if (nextUrl) showPreview(nextFrame, nextUrl);
+    else { nextFrame.removeAttribute('src'); delete nextFrame.dataset.loaded; }
     position.textContent = `${state.index + 1} / ${state.count} · ${state.title}${state.section ? ` · ${state.section}` : ''}${state.steps ? ` · Step ${state.step} / ${state.steps}` : ''}`;
     summary.textContent = state.summary; nextTitle.textContent = state.nextId ? state.nextTitle : 'End of presentation';
     const signature = JSON.stringify(state.scenes);
     if (signature !== mapSignature) {
       mapSignature = signature; map.replaceChildren();
+      // Group consecutive scenes by section; scenes without one form the opening group.
+      let list: HTMLOListElement | null = null; let current: string | null = null;
       for (const scene of state.scenes) {
+        const section = scene.section || 'Opening';
+        if (!list || section !== current) {
+          current = section;
+          const group = document.createElement('section'); group.className = 'presenter-map-group';
+          const heading = document.createElement('h3'); heading.textContent = section;
+          const count = document.createElement('span'); count.className = 'presenter-map-count';
+          list = document.createElement('ol');
+          heading.append(' ', count); group.append(heading, list); map.append(group);
+        }
+        const item = document.createElement('li');
         const button = document.createElement('button'); button.type = 'button'; button.dataset.index = String(scene.index);
-        button.textContent = `${scene.index + 1}. ${scene.title}${scene.section ? ` · ${scene.section}` : ''}`;
-        map.append(button);
+        const number = document.createElement('span'); number.className = 'presenter-map-number'; number.textContent = String(scene.index + 1);
+        button.append(number, ` ${scene.title}`);
+        item.append(button); list.append(item);
       }
+      map.querySelectorAll('.presenter-map-group').forEach((group) => {
+        group.querySelector('.presenter-map-count')!.textContent = `${group.querySelectorAll('button').length}`;
+      });
     }
     map.querySelectorAll<HTMLButtonElement>('button').forEach((button) => {
       button.disabled = false;
-      if (Number(button.dataset.index) === state.index) button.setAttribute('aria-current', 'true');
-      else button.removeAttribute('aria-current');
+      if (Number(button.dataset.index) === state.index) {
+        button.setAttribute('aria-current', 'true');
+        if (!mapView.hidden) button.scrollIntoView?.({ block: 'nearest' });
+      } else button.removeAttribute('aria-current');
     });
     notes.replaceChildren();
     for (const [label, items] of [['Talking points', state.notes.talkingPoints], ['Technical details', state.notes.technicalDetails]] as const) {
