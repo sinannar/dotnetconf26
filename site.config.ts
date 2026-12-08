@@ -82,7 +82,16 @@ export const siteConfig: SiteConfig = {
         name: 'C# 15',
         items: [
           'news/csharp-15-overview',
-          'news/csharp-15-whats-new',
+          'news/csharp-15-collection-expression-arguments',
+          'news/csharp-15-collection-constructor-arguments',
+          'news/csharp-15-collection-builder-arguments',
+          'news/csharp-15-union-types',
+          'news/csharp-15-union-conversions',
+          'news/csharp-15-union-pattern-matching',
+          'news/csharp-15-closed-hierarchies',
+          'news/csharp-15-closed-rules',
+          'news/csharp-15-extension-indexers',
+          'news/csharp-15-labeled-break-continue',
         ],
       },
       {

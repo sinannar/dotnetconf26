@@ -8,9 +8,9 @@ featured: true
 tags:
   - C# 15
   - language
-  - .NET 11
+  - Language
 sourceRefs:
-  - sources/news/csharp15-news.md#L1-L2@sha256:25e4ab51b70678df96165e2777754217a21ddd4852c23df67fb57b383879a19a
+  - sources/news/csharp15-news.md#L1-L2@sha256:007edf72868f6781cb346223531b33d67e41dbd60fcd345615a222420311aa84
 links:
   - label: What's new in C# 15
     url: https://learn.microsoft.com/en-nz/dotnet/csharp/whats-new/csharp-15
@@ -20,10 +20,10 @@ reveals:
 speakerNotes:
   talkingPoints:
     - Targeting net11.0 with the .NET 11 SDK is enough to get C# 15.
-    - The supplied notes name each feature but do not yet describe them; add detail from the linked what's-new page before presenting.
+    - The following slides cover collection expression arguments, union types, closed hierarchies, extension indexers and labeled break and continue.
   technicalDetails:
-    - Only the memory safety preview feature requires LangVersion preview.
-  transition: 'Next: What’s new in C# 15.'
+    - Only the memory safety preview feature requires LangVersion set to preview.
+  transition: 'Next: Pass arguments with with(...) in collection expressions.'
 ---
 
 ## C# 15 language version

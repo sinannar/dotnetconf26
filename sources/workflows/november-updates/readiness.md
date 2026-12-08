@@ -90,7 +90,7 @@ The source notes were split and extended, so the earlier evidence list above is 
 | `sources/news/dotnet-runtime-news.md` | `8370e52624ee9e1008f75677d334f4eddc39841f019f80340754dd1251b8792c` |
 | `sources/news/dotnet-libraries-news.md` | `08203194b7c42866ebaace847090ffa6686ab94127967759c812a52bae38b213` |
 | `sources/news/dotnet-sdk-news.md` | `fdd8845e78a03f86cc306b8ae9c016731d2c295561f007c0866d1f3ba08dd873` |
-| `sources/news/csharp15-news.md` | `25e4ab51b70678df96165e2777754217a21ddd4852c23df67fb57b383879a19a` |
+| `sources/news/csharp15-news.md` | `007edf72868f6781cb346223531b33d67e41dbd60fcd345615a222420311aa84` |
 | `sources/news/aspire-news.md` | `1e8dbecf2fb7d43e7129e03dbf163924b5094fbf2a2f4ea71a80647bbc873e50` |
 
 `sources/news/dotnet-news.md` no longer exists. `dotnet-runtime-news.md` L182-L308 repeats `dotnet-sdk-news.md` line for line (verified), so SDK items cite the SDK file only.
@@ -110,13 +110,13 @@ Every source section is now presented in source order with its own slide, and th
 1. `.NET 11 Runtime` (11 pages)
 2. `.NET 11 Libraries` (11)
 3. `.NET 11 SDK` (16)
-4. `C# 15` (2)
+4. `C# 15` (11)
 5. `Aspire 17` (28)
 6. `Resources` (2, from `news.md` references and conference links)
 
 ### Gaps and review notes
 
-- `csharp15-news.md` lists feature names only (its section links are empty). The slide says so; add detail once those pages are sourced.
+- `csharp15-news.md` now has content for five features: collection expression arguments, union types, closed hierarchies, extension indexers and labeled break and continue. It still lists no content for "Non-virtual static interface members on older runtimes" or "Memory safety" (those headings were removed from the source), so the slides do not cover them. The overview slide still notes that memory safety needs `LangVersion` preview.
 - The blog link in `news.md` points at page 2 of the .NET blog listing and `news.md` links `csharp15.md`, which does not exist (the file is `csharp15-news.md`). Both are recorded as in the source.
 - All speaker notes are public. Pages whose notes are not source-specific carry only statements from the source.
 - Status: local build only; nothing deployed.
@@ -125,3 +125,7 @@ Every source section is now presented in source order with its own slide, and th
 
 - `npm run validate:sources -- --check-refs`, `npm run check`, `npm run build`: passed.
 - `npm test` (47) and `npm run test:production` (7): all pass. Two stale test assumptions were fixed: the fixture now publishes its own drafts and replaces the real presentation block.
+
+### C# 15 update (2026-12-09)
+
+`csharp15-news.md` grew from 16 to 181 lines. Its content is now presented on 11 slides (overview, collection expression arguments, constructor arguments, collection builder arguments, union types, union conversions, union pattern matching, closed hierarchies, closed rules, extension indexers, labeled break and continue). The previous placeholder slide listing feature names was removed. An audit confirmed all 13 source code blocks and all 16 prose lines appear on the slides. The presentation now has 82 scenes. `npm run check`, `npm run build`, `npm test` (47) and `npm run test:production` (7) pass.
