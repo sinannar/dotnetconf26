@@ -86,6 +86,9 @@ const contentScenes = selectDeck([
 type ContentScene = (typeof contentScenes)[number];
 // Source bullets duplicate explicit reveals, so they only fill the side panel when a scene has none.
 const showPoints = (scene: ContentScene) => scene.visual.points.length > 0 && scene.reveals.length === 0;
+// Long code gets the wider column; short snippets keep the text column wide.
+const codeHeavy = (scene: ContentScene) =>
+  !scene.image && scene.visual.blocks.reduce((lines, block) => lines + block.code.split('\n').length, 0) >= 12;
 const hasEvidence = (scene: ContentScene) =>
   !!scene.image || scene.visual.blocks.length > 0 || showPoints(scene);
 const sections = [...new Set(contentScenes.map((scene) => scene.section))]
@@ -114,6 +117,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={siteConfig.description} />
     <title>{siteConfig.title}</title>
+    <link rel="icon" type="image/png" href={withBase('/brands/dotnet-logo.png')} />
   </head>
   <body class="keynote">
     <a class="skip-link" href="#keynote-stage">Skip to presentation</a>
@@ -279,6 +283,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                 scene.source === 'Docs' ? 'scene-doc' : 'scene-news',
                 sectionBrand(scene.section) && `theme-${sectionBrand(scene.section)}`,
                 !hasEvidence(scene) && 'scene-solo',
+                codeHeavy(scene) && 'scene-code-heavy',
               ]}
               data-scene={scene.id}
               data-section={scene.section}

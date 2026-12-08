@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/urls';
 import '../styles/presenter.css';
 ---
 <!doctype html>
@@ -8,6 +9,7 @@ import '../styles/presenter.css';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <title>Presenter view</title>
+    <link rel="icon" type="image/png" href={withBase('/brands/dotnet-logo.png')} />
   </head>
   <body class="presenter-page">
     <main class="presenter-layout">

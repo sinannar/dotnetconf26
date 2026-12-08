@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/urls';
 import '../styles/global.css';
 import '../styles/remote.css';
 ---
@@ -9,6 +10,7 @@ import '../styles/remote.css';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <title>Presentation remote</title>
+    <link rel="icon" type="image/png" href={withBase('/brands/dotnet-logo.png')} />
   </head>
   <body>
     <main class="remote-page">

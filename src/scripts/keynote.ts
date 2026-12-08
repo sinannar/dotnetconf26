@@ -59,6 +59,35 @@ if (scenes.length && controls && dialog && previous && next && sceneLabel && cou
         : scenes[position.index + 1] ? sceneName(scenes[position.index + 1]) : 'End of presentation',
     };
   };
+  const controlsHeight = () => (controls.hidden || preview ? 0 : controls.getBoundingClientRect().height);
+  // Shrink a content scene's columns just enough to fit the viewport once every reveal is shown.
+  const fitScene = (scene: HTMLElement) => {
+    const split = [...scene.querySelectorAll<HTMLElement>(':scope > .scene-inner > .scene-copy, :scope > .scene-inner > .scene-material')];
+    const columns = split.length ? split : [...scene.querySelectorAll<HTMLElement>(':scope > .scene-inner')];
+    if (!columns.length) return;
+    const key = `${window.innerWidth}x${window.innerHeight}x${controlsHeight()}`;
+    if (scene.dataset.fit === key) return;
+    scene.dataset.fit = key;
+    columns.forEach((column) => { column.style.zoom = ''; });
+    if (!window.innerHeight || window.matchMedia?.('(max-width: 900px)').matches) return;
+    const pending = [...scene.querySelectorAll<HTMLElement>('[data-reveal][hidden]')];
+    pending.forEach((element) => { element.hidden = false; });
+    const limit = window.innerHeight - controlsHeight() - 12;
+    const top = () => stage.getBoundingClientRect().top;
+    for (const column of columns) {
+      const fits = () => column.getBoundingClientRect().bottom - top() <= limit;
+      if (fits()) continue;
+      let low = 0.5;
+      let high = 1;
+      for (let i = 0; i < 8; i++) {
+        const mid = (low + high) / 2;
+        column.style.zoom = String(mid);
+        if (fits()) low = mid; else high = mid;
+      }
+      column.style.zoom = String(low);
+    }
+    pending.forEach((element) => { element.hidden = true; });
+  };
   const render = (nextPositionValue: Position, updateHash = true, moveFocus = false) => {
     position = clampPosition(revealCounts, nextPositionValue);
     scenes.forEach((scene, i) => {
@@ -73,6 +102,7 @@ if (scenes.length && controls && dialog && previous && next && sceneLabel && cou
         if (story) story.scrollTop = 0;
       }
     });
+    fitScene(scenes[position.index]);
     sceneLabel.textContent = sceneName(scenes[position.index]);
     count.textContent = `${position.index + 1} / ${scenes.length}` +
       (revealCounts[position.index] ? ` · ${position.step + 1} / ${revealCounts[position.index] + 1}` : '');
@@ -116,11 +146,21 @@ if (scenes.length && controls && dialog && previous && next && sceneLabel && cou
   const openHelp = () => { if (!dialog.open) dialog.showModal(); };
   render(readHash(), false);
   window.addEventListener('hashchange', () => render(readHash(), false));
+  let resizeTimer: number | undefined;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => fitScene(scenes[position.index]), 120);
+  });
+  void document.fonts?.ready.then(() => {
+    scenes.forEach((scene) => { delete scene.dataset.fit; });
+    fitScene(scenes[position.index]);
+  });
 
   if (preview) {
     document.documentElement.classList.add('keynote-preview');
   } else {
     controls.hidden = false;
+    fitScene(scenes[position.index]);
     const remote = installKeynoteRemote({
       getIndex: () => flatPosition(revealCounts, position),
       getCount: () => totalPositions,
@@ -189,7 +229,7 @@ if (scenes.length && controls && dialog && previous && next && sceneLabel && cou
         case 'notes': presenter.toggleNotes(); break;
         case 'details': presenter.openDetails(); break;
         case 'highlights': jumpToId('highlights'); break;
-        case 'hide-controls': controls.hidden = !controls.hidden; break;
+        case 'hide-controls': controls.hidden = !controls.hidden; fitScene(scenes[position.index]); break;
         case 'blackout': blackout.hidden = false; blackout.querySelector('button')!.focus(); break;
         case 'skip-reveals': render({ ...position, step: revealCounts[position.index] }); break;
         case 'section': {

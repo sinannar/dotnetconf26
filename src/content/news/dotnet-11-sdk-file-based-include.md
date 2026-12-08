@@ -1,6 +1,6 @@
 ---
 title: Split file-based apps across files
-summary: The
+summary: 'The #:include directive moves shared helpers into separate files without giving up the file-based workflow.'
 category: File-based apps
 published: 2026-12-06
 draft: false
