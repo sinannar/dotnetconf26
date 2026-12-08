@@ -20,8 +20,8 @@ import '../styles/presenter.css';
           <p id="presenter-status" role="status" aria-live="polite">Connecting locally…</p>
         </div>
         <div class="presenter-header-nav">
-          <nav class="presenter-actions" aria-label="Presentation navigation"><button id="presenter-previous" type="button" disabled>← Previous</button><button id="presenter-home" type="button" disabled>Home</button><button id="presenter-next" type="button" disabled>Next →</button></nav>
-          <p class="presenter-muted">Arrow keys or Space: navigate · 1–9: sections · Home: first scene · N: notes · G: map</p>
+          <nav class="presenter-actions" aria-label="Presentation navigation"><button id="presenter-previous" type="button" disabled>← Previous</button><button id="presenter-home" type="button" disabled>Home</button><button id="presenter-next" type="button" disabled>Next →</button><button type="button" id="presenter-toggle-panel" class="presenter-panel-toggle" aria-expanded="true" aria-controls="presenter-panel" title="Hide the notes and map panel (N or G)">Hide notes</button></nav>
+          <p class="presenter-muted">Arrow keys or Space: navigate · 1–9: sections · Home: first scene · N: notes · G: map (again to hide)</p>
         </div>
         <div class="presenter-header-timer">
           <div class="presenter-timer-line">
@@ -47,13 +47,13 @@ import '../styles/presenter.css';
           <p id="presenter-next-title" class="presenter-next-title">—</p>
           <p id="presenter-next-detail" class="presenter-next-detail"></p>
         </section>
-        <section class="presenter-window-notes">
+        <section id="presenter-panel" class="presenter-window-notes">
           <div class="presenter-sidebar-tabs" role="group" aria-label="Presenter sidebar">
             <button type="button" id="presenter-show-notes" aria-pressed="true" aria-controls="presenter-notes-view">Notes (N)</button>
             <button type="button" id="presenter-show-map" aria-pressed="false" aria-controls="presenter-map-view">Map (G)</button>
-            <span class="presenter-text-size" role="group" aria-label="Notes text size">
-              <button type="button" id="presenter-text-smaller" aria-label="Smaller notes text">A−</button>
-              <button type="button" id="presenter-text-larger" aria-label="Larger notes text">A+</button>
+            <span class="presenter-text-size" role="group" aria-label="Notes and Up next text size">
+              <button type="button" id="presenter-text-smaller" aria-label="Smaller notes and Up next text">A−</button>
+              <button type="button" id="presenter-text-larger" aria-label="Larger notes and Up next text">A+</button>
             </span>
           </div>
           <div id="presenter-notes-view">

@@ -118,18 +118,33 @@ export function initializePresenterWindow(): void {
     connected = false; status.textContent = message; home.disabled = previous.disabled = next.disabled = true;
     map.querySelectorAll('button').forEach((button) => { button.disabled = true; });
   };
+  // The notes and map panel can be hidden completely so the previews get the full width.
+  const grid = document.querySelector<HTMLElement>('.presenter-grid')!;
+  const togglePanel = document.querySelector<HTMLButtonElement>('#presenter-toggle-panel')!;
+  const panelKey = 'keynote-presenter-panel-hidden';
+  const setPanelHidden = (hidden: boolean) => {
+    grid.classList.toggle('is-panel-hidden', hidden);
+    togglePanel.textContent = hidden ? 'Show notes' : 'Hide notes';
+    togglePanel.title = `${hidden ? 'Show' : 'Hide'} the notes and map panel (N or G)`;
+    togglePanel.setAttribute('aria-expanded', String(!hidden));
+    store(panelKey, hidden ? '1' : '0');
+  };
+  const panelHidden = () => grid.classList.contains('is-panel-hidden');
+  togglePanel.addEventListener('click', () => setPanelHidden(!panelHidden()));
   const showSidebar = (view: 'notes' | 'map') => {
+    setPanelHidden(false);
     notesView.hidden = view !== 'notes'; mapView.hidden = view !== 'map';
     if (view === 'map') map.querySelector<HTMLElement>('button[aria-current="true"]')?.scrollIntoView?.({ block: 'center' });
     notesTab.setAttribute('aria-pressed', String(view === 'notes'));
     mapTab.setAttribute('aria-pressed', String(view === 'map'));
   };
   notesTab.addEventListener('click', () => showSidebar('notes'));
+  setPanelHidden(stored(panelKey) === '1');
   const notesScaleKey = 'keynote-presenter-notes-scale';
   let notesScale = Number(stored(notesScaleKey)) || 1;
   const applyNotesScale = (value: number) => {
     notesScale = Math.min(1.8, Math.max(0.8, Math.round(value * 10) / 10));
-    document.querySelector<HTMLElement>('.presenter-window-notes')!.style.setProperty('--notes-scale', String(notesScale));
+    document.querySelector<HTMLElement>('.presenter-grid')!.style.setProperty('--notes-scale', String(notesScale));
     store(notesScaleKey, String(notesScale));
   };
   applyNotesScale(notesScale);
@@ -166,7 +181,12 @@ export function initializePresenterWindow(): void {
       return;
     }
     if (!action) return;
-    if (action === 'map' || action === 'notes') { event.preventDefault(); showSidebar(action); return; }
+    if (action === 'map' || action === 'notes') {
+      event.preventDefault();
+      const open = !panelHidden() && !(action === 'map' ? mapView : notesView).hidden;
+      if (open) setPanelHidden(true); else showSidebar(action);
+      return;
+    }
     if (connected) { event.preventDefault(); send({ type: action }); }
   });
   // Move an already loaded preview in place; reloading it would briefly flash the home scene.

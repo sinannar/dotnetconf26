@@ -30,7 +30,8 @@ labelled as the next step, a new slide or a new section, with the upcoming
 reveal outlined and its text shown. A section progress bar projects how far the
 current pace reaches by the target length (47 minutes by default). The timer
 starts on the first move and can be paused. Notes text size is adjustable, and
-number keys `1`–`9` jump to sections. The window needs a browser that allows
+number keys `1`–`9` jump to sections. Pressing `N` or `G` again, or the header
+button, hides the notes and map panel to enlarge the previews. The window needs a browser that allows
 pop-ups; embedded preview browsers may block it.
 
 In the map, hide individual scenes or entire sections and use **Show hidden

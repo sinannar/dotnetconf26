@@ -59,6 +59,13 @@ test('built presenter window receives state, previews scenes, and sends navigati
     assert.deepEqual(channels[0].sent.at(-1), { type: 'command', command: { type: 'goto', index: 1 } });
     document.querySelector<HTMLButtonElement>('#presenter-show-map')!.click();
     assert.equal(document.querySelector<HTMLElement>('#presenter-map-view')!.hidden, false);
+    document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'g', bubbles: true }));
+    assert.equal(document.querySelector('.presenter-grid')!.classList.contains('is-panel-hidden'), true);
+    document.querySelector<HTMLButtonElement>('#presenter-toggle-panel')!.click();
+    assert.equal(document.querySelector('.presenter-grid')!.classList.contains('is-panel-hidden'), false);
+    document.querySelector<HTMLButtonElement>('#presenter-toggle-panel')!.click();
+    assert.equal(document.querySelector('#presenter-toggle-panel')!.textContent, 'Show notes');
+    document.querySelector<HTMLButtonElement>('#presenter-toggle-panel')!.click();
     document.querySelector<HTMLButtonElement>('#presenter-map button[data-index="1"]')!.click();
     assert.deepEqual(channels[0].sent.at(-1), { type: 'command', command: { type: 'goto', index: 1 } });
     document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));

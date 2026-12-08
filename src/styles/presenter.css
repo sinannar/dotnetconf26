@@ -50,7 +50,7 @@
 .presenter-grid > section.presenter-next[data-kind="slide"] { border-color: #6fe0cf88; }
 .presenter-grid > section.presenter-next[data-kind="section"] { border-color: #ffc86199; }
 .presenter-next-title { font-weight: 650; }
-.presenter-next .presenter-next-detail { margin-top: .35rem; color: #d6d9e6; font-size: 1rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.presenter-next .presenter-next-detail { margin-top: .35rem; color: #d6d9e6; font-size: calc(1rem * var(--notes-scale, 1)); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .presenter-next .presenter-next-detail:empty { display: none; }
 #presenter-notes-view { display: flex; flex-direction: column; }
 #presenter-notes { flex: 1; min-height: 0; overflow: auto; }
@@ -69,10 +69,11 @@
 .presenter-next > h2 { grid-column: 1 / -1; }
 .presenter-next > .presenter-frame { grid-column: 1; grid-row: 2 / span 2; }
 .presenter-next > .presenter-next-title, .presenter-next > .presenter-next-detail { grid-column: 2; }
-.presenter-next > .presenter-next-title { margin-top: 0; font-size: 1.1rem; }
+.presenter-next > .presenter-next-title { margin-top: 0; font-size: calc(1.1rem * var(--notes-scale, 1)); }
 .presenter-grid > .presenter-window-notes { grid-row: 1 / span 2; grid-column: 2; }
-/* The current slide takes the remaining height and keeps 16:9, never wider than its column. */
-.presenter-preview .presenter-frame { flex: 1 1 0; min-height: 0; width: auto; max-width: 100%; align-self: flex-start; }
+/* The current slide keeps 16:9 and fits both the width and the height of its panel. */
+.presenter-preview { container-type: size; }
+.presenter-preview .presenter-frame { flex: none; width: min(100%, calc((100cqh - 5.25rem) * 16 / 9)); }
 .presenter-preview p { margin: .6rem 0 0; }
 .presenter-next p { margin: .5rem 0 0; }
 .presenter-window-notes { display: flex; flex-direction: column; min-height: 0; }
@@ -102,3 +103,21 @@
 .presenter-page button:disabled { opacity: .5; cursor: default; }
 .presenter-page button:focus-visible, .presenter-dialog button:focus-visible, .presenter-dialog input:focus-visible { outline: 2px solid #c8b7ff; outline-offset: 3px; }
 @media (max-width: 700px), (max-height: 520px) { .presenter-layout { display: block; height: auto; padding: 1rem; } .presenter-header { grid-template-columns: 1fr; } .presenter-header-nav { justify-items: start; } .presenter-header-nav .presenter-muted { text-align: left; } .presenter-header-timer { justify-self: start; } .presenter-layout > * + * { margin-top: 1rem; } .presenter-preview .presenter-frame { width: 100%; } .presenter-grid { grid-template-rows: none; } .presenter-grid > .presenter-preview, .presenter-grid > .presenter-next, .presenter-grid > .presenter-window-notes { grid-row: auto; grid-column: auto; } .presenter-grid { grid-template-columns: 1fr; } .presenter-preview { grid-row: auto; } .presenter-notes-panel { top: auto; max-height: 60vh; } }
+
+/* Header and panel controls share one compact size. */
+.presenter-page .presenter-header button, .presenter-page .presenter-sidebar-tabs button { min-width: 4.75rem; padding: .3rem .7rem; font-size: .85rem; line-height: 1.3; }
+.presenter-page .presenter-text-size button { min-width: 2.4rem; }
+.presenter-sidebar-tabs { align-items: center; gap: .4rem; }
+.presenter-header-nav .presenter-muted { max-width: 32rem; }
+.presenter-header .presenter-target input { height: 1.9rem; box-sizing: border-box; }
+.presenter-actions, .presenter-timer-controls { gap: .4rem; }
+/* With the panel hidden, Up next moves beside the current slide so the slide can use the full height. */
+.presenter-grid.is-panel-hidden { grid-template-columns: minmax(0, 2.6fr) minmax(15rem, 1fr); grid-template-rows: minmax(0, 1fr); }
+.presenter-grid.is-panel-hidden > .presenter-preview { grid-row: 1; grid-column: 1; }
+.presenter-grid.is-panel-hidden > .presenter-next { grid-row: 1; grid-column: 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; align-content: start; }
+.presenter-grid.is-panel-hidden > .presenter-next > .presenter-frame { grid-column: 1; grid-row: 2; margin-bottom: .75rem; }
+.presenter-grid.is-panel-hidden > .presenter-next > .presenter-next-title, .presenter-grid.is-panel-hidden > .presenter-next > .presenter-next-detail { grid-column: 1; }
+.presenter-grid.is-panel-hidden > .presenter-next .presenter-next-detail { -webkit-line-clamp: 12; }
+.presenter-grid.is-panel-hidden > .presenter-window-notes { display: none; }
+.presenter-actions .presenter-panel-toggle { margin-left: .6rem; }
+.presenter-actions .presenter-panel-toggle[aria-expanded="false"] { border-color: #c8b7ff; background: #41406c; }
