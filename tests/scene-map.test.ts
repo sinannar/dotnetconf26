@@ -6,7 +6,7 @@ import { installSceneMap } from '../src/scripts/scene-map';
 
 const entry = (index: number, overrides: Partial<SceneMapEntry> = {}): SceneMapEntry => ({
   id: `scene-${index}`, index, title: `Scene ${index}`, kind: 'content',
-  section: '', summary: '', featured: false, steps: [], ...overrides,
+  section: '', summary: '', featured: false, ...overrides,
 });
 
 test('grouping keeps every scene kind and original indices in first-seen section order', () => {
@@ -52,12 +52,11 @@ test('empty queries preserve all kinds and search handles arbitrary literal inpu
 test('grouping filtered results does not renumber navigation targets', () => {
   const entries = [
     entry(1, { section: 'Start' }),
-    entry(5, { section: 'Next', title: 'Target', steps: ['First reveal', 'Second reveal'] }),
+    entry(5, { section: 'Next', title: 'Target' }),
     entry(12, { section: 'End', summary: 'target' }),
   ];
   const groups = groupSceneMap(searchSceneMap(entries, 'target'));
   assert.deepEqual(groups.map(({ entries }) => entries[0].index), [5, 12]);
-  assert.deepEqual(groups[0].entries[0].steps, ['First reveal', 'Second reveal']);
 });
 
 test('visibility storage tolerates corrupt, malformed and inaccessible values', () => {
@@ -83,7 +82,9 @@ test('map hiding is reversible, persisted, and leaves presentation navigation in
   document.body.innerHTML = `
     <button id="open">Open</button>
     <section data-scene="home" data-kind="home"><h1>Welcome</h1></section>
-    <section data-scene="one" data-section="First"><h2>One</h2><p data-reveal>Detail</p></section>
+    <section data-scene="sections" data-kind="sections"><h2>Sections</h2></section>
+    <section data-scene="highlights" data-kind="highlights"><h2>Highlights</h2></section>
+    <section data-scene="one" data-section="First"><h2>One</h2></section>
     <section data-scene="two" data-section="First"><h2>Two</h2></section>
     <section data-scene="three" data-section="Second"><h2>Three</h2></section>`;
   const scenes = [...document.querySelectorAll('[data-scene]')] as unknown as HTMLElement[];
@@ -95,8 +96,22 @@ test('map hiding is reversible, persisted, and leaves presentation navigation in
   try {
     button('#open').focus();
     map.open();
-    assert.equal(document.querySelectorAll('.scene-map__quick-card').length, 1);
-    assert.equal(document.querySelector('.scene-map__item--current .scene-map__destination')?.getAttribute('aria-current'), 'location');
+    assert.equal(document.querySelectorAll('.scene-map__quick-card').length, 3);
+    assert.equal(document.querySelectorAll('.scene-map__section-title').length, 2);
+    assert.equal([...document.querySelectorAll('.scene-map__section-title')].some((title) => title.textContent?.startsWith('Presentation')), false);
+    assert.equal(document.querySelector('.scene-map__quick-destination[aria-current]')?.getAttribute('data-scene-id'), 'sections');
+    click('[aria-label="Hide Welcome from map"]');
+    assert.equal(document.querySelector('.scene-map__quick-card .scene-map__quick-destination[data-scene-id="home"]'), null);
+    click('.scene-map__visibility-toggle');
+    click('[aria-label="Restore Welcome in map"]');
+    click('.scene-map__visibility-toggle');
+    assert.ok(document.querySelector('.scene-map__quick-card .scene-map__quick-destination[data-scene-id="home"]'));
+    click('[aria-label="Hide section Presentation from map"]');
+    assert.equal(document.querySelectorAll('.scene-map__quick-card').length, 0);
+    click('.scene-map__visibility-toggle');
+    assert.equal(button('[aria-label="Welcome is hidden by section; restore the section first"]').disabled, true);
+    click('[aria-label="Restore section Presentation in map"]');
+    click('.scene-map__visibility-toggle');
     click('[aria-label="Hide One from map"]');
     assert.equal(document.querySelector('.scene-map__item .scene-map__destination[data-scene-id="one"]'), null);
     assert.ok(document.querySelector('[data-scene="one"]'));
@@ -117,10 +132,8 @@ test('map hiding is reversible, persisted, and leaves presentation navigation in
     click('[aria-label="Restore section First in map"]');
     assert.equal(button('.scene-map__item .scene-map__destination[data-scene-id="two"]').disabled, true);
     click('[aria-label="Restore Two in map"]');
-    const reveal = document.querySelector('.scene-map__steps') as unknown as HTMLDetailsElement;
-    reveal.open = true;
-    click('.scene-map__step');
-    assert.deepEqual(jumps, [[1, 1]]);
+    click('.scene-map__item .scene-map__destination[data-scene-id="one"]');
+    assert.deepEqual(jumps, [[3, 0]]);
     assert.equal(map.isOpen(), false);
     assert.equal(document.activeElement?.id, 'open');
 
@@ -132,7 +145,7 @@ test('map hiding is reversible, persisted, and leaves presentation navigation in
     search.value = 'three';
     search.dispatchEvent(new window.Event('input', { bubbles: true }));
     search.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
-    assert.deepEqual(jumps.at(-1), [3, 0]);
+    assert.deepEqual(jumps.at(-1), [5, 0]);
   } finally {
     map.dispose();
     await window.happyDOM.abort();

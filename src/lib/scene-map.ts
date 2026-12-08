@@ -6,7 +6,6 @@ export interface SceneMapEntry {
   section: string;
   summary: string;
   featured: boolean;
-  steps: string[];
 }
 
 export interface SceneMapGroup {

@@ -14,7 +14,7 @@ let instance = 0;
 /**
  * Import scene-map.css separately. Call open() from your own control/shortcut,
  * include isOpen() in the keynote's modal guard, and dispose() on teardown.
- * Reveal steps follow DOM order: the main scene button is step 0.
+ * The scene list jumps to each scene; reveal controls stay in the presentation.
  */
 export function installSceneMap({ scenes, getIndex, jump }: SceneMapOptions) {
   const prefix = `scene-map-${++instance}`;
@@ -114,77 +114,45 @@ export function installSceneMap({ scenes, getIndex, jump }: SceneMapOptions) {
       return;
     }
     const current = getIndex();
-    const quickEntries = visible.filter((entry) => ['home', 'sections', 'highlights'].includes(entry.kind));
+    const isQuickEntry = (entry: SceneMapEntry) => ['home', 'sections', 'highlights'].includes(entry.kind);
+    const quickEntries = displayed.filter(isQuickEntry);
+    const sectionOrder = groupSceneMap(entries.filter((entry) => !isQuickEntry(entry))).map((group) => group.section);
     if (quickEntries.length) {
       const quick = element('section', 'scene-map__quick');
       const quickTitle = element('h3', 'scene-map__quick-title', 'Quick navigation');
       const cards = element('div', 'scene-map__quick-cards');
-      quick.append(quickTitle, cards);
-      for (const entry of quickEntries) {
-        const card = element('button', 'scene-map__quick-card scene-map__destination');
-        card.type = 'button';
-        card.dataset.sceneId = entry.id;
-        if (entry.index === current) card.setAttribute('aria-current', 'location');
-        card.append(
-          element('span', 'scene-map__quick-kind', entry.kind),
-          element('span', 'scene-map__quick-name', entry.title),
-          element('span', 'scene-map__quick-arrow', '↗'),
-        );
-        card.addEventListener('click', () => navigate(entry.index, 0));
-        cards.append(card);
-      }
-      results.append(quick);
-    }
-    const grid = element('div', 'scene-map__grid');
-    results.append(grid);
-    for (const [groupIndex, group] of groupSceneMap(displayed).entries()) {
-      const section = element('section', 'scene-map__section');
-      const sectionHeader = element('div', 'scene-map__section-header');
-      const groupTitle = element('h3', 'scene-map__section-title', group.section);
-      groupTitle.id = `${prefix}-group-${groupIndex}`;
-      section.setAttribute('aria-labelledby', groupTitle.id);
-      const count = element('span', 'scene-map__section-count', String(group.entries.length));
-      count.setAttribute('aria-label', `${group.entries.length} scenes`);
-      groupTitle.append(count);
-      const sectionHidden = visibility.sections.has(group.section);
+      const quickHeader = element('div', 'scene-map__quick-header');
+      const sectionHidden = visibility.sections.has('Presentation');
       const sectionControl = element('button', 'scene-map__manage', sectionHidden ? 'Restore section' : 'Hide section');
       sectionControl.type = 'button';
-      sectionControl.setAttribute('aria-label', `${sectionHidden ? 'Restore' : 'Hide'} section ${group.section}${sectionHidden ? ' in' : ' from'} map`);
+      sectionControl.setAttribute('aria-label', `${sectionHidden ? 'Restore' : 'Hide'} section Presentation${sectionHidden ? ' in' : ' from'} map`);
       sectionControl.addEventListener('click', () => {
-        if (sectionHidden) visibility.sections.delete(group.section);
-        else visibility.sections.add(group.section);
+        if (sectionHidden) visibility.sections.delete('Presentation');
+        else visibility.sections.add('Presentation');
         writeSceneMapVisibility(storage, storageKey, visibility);
         render();
         showHiddenButton.focus();
       });
-      sectionHeader.append(groupTitle, sectionControl);
-      const list = element('ol', 'scene-map__list');
-      for (const entry of group.entries) {
-        const item = element('li', 'scene-map__item');
+      quickHeader.append(quickTitle, sectionControl);
+      quick.append(quickHeader, cards);
+      for (const entry of quickEntries) {
         const hidden = isHidden(entry);
         const individuallyHidden = visibility.scenes.has(entry.id);
-        if (hidden) item.classList.add('scene-map__item--hidden');
-        const button = element('button', 'scene-map__destination');
-        button.type = 'button';
-        button.dataset.sceneId = entry.id;
-        button.disabled = hidden;
-        if (entry.index === current) {
-          item.classList.add('scene-map__item--current');
-          button.setAttribute('aria-current', 'location');
-        }
-        const number = element('span', 'scene-map__number', String(entry.index + 1).padStart(2, '0'));
-        number.setAttribute('aria-hidden', 'true');
-        const copy = element('span', 'scene-map__copy');
-        const meta = element('span', 'scene-map__meta', [
-          entry.kind, entry.featured ? 'Featured' : '', entry.index === current ? 'Current scene' : '',
-          hidden ? (sectionHidden ? 'Hidden by section' : 'Hidden from map') : '',
-        ].filter(Boolean).join(' · '));
-        copy.append(meta, element('span', 'scene-map__scene-title', entry.title));
-        if (entry.summary) copy.append(element('span', 'scene-map__summary', entry.summary));
-        button.append(number, copy);
-        button.addEventListener('click', () => navigate(entry.index, 0));
-        item.append(button);
-        const itemControl = element('button', 'scene-map__manage scene-map__item-manage', individuallyHidden ? 'Restore' : 'Hide');
+        const card = element('div', 'scene-map__quick-card');
+        if (hidden) card.classList.add('scene-map__item--hidden');
+        if (entry.index === current) card.classList.add('scene-map__quick-card--current');
+        const destination = element('button', 'scene-map__quick-destination scene-map__destination');
+        destination.type = 'button';
+        destination.dataset.sceneId = entry.id;
+        destination.disabled = hidden;
+        if (entry.index === current) destination.setAttribute('aria-current', 'location');
+        destination.append(
+          element('span', 'scene-map__quick-kind', entry.kind),
+          element('span', 'scene-map__quick-name', entry.title),
+          element('span', 'scene-map__quick-arrow', '↗'),
+        );
+        destination.addEventListener('click', () => navigate(entry.index, 0));
+        const itemControl = element('button', 'scene-map__manage scene-map__quick-manage', individuallyHidden ? 'Restore' : 'Hide');
         itemControl.type = 'button';
         itemControl.disabled = sectionHidden && !individuallyHidden;
         itemControl.setAttribute('aria-label', itemControl.disabled
@@ -197,27 +165,73 @@ export function installSceneMap({ scenes, getIndex, jump }: SceneMapOptions) {
           render();
           showHiddenButton.focus();
         });
-        item.append(itemControl);
-        if (entry.steps.length && !hidden) {
-          const details = element('details', 'scene-map__steps');
-          details.append(element('summary', '', `Reveal steps (${entry.steps.length})`));
-          const steps = element('ol', 'scene-map__step-list');
-          entry.steps.forEach((text, index) => {
-            const step = element('li', '');
-            const target = element('button', 'scene-map__step', `Step ${index + 1}: ${text}`);
-            target.type = 'button';
-            target.setAttribute('aria-label', `${entry.title} — Step ${index + 1}: ${text}`);
-            target.addEventListener('click', () => navigate(entry.index, index + 1));
-            step.append(target);
-            steps.append(step);
-          });
-          details.append(steps);
-          item.append(details);
-        }
-        list.append(item);
+        card.append(destination, itemControl);
+        cards.append(card);
       }
-      section.append(sectionHeader, list);
-      grid.append(section);
+      results.append(quick);
+    }
+    const gridEntries = displayed.filter((entry) => !isQuickEntry(entry));
+    if (gridEntries.length) {
+      const grid = element('div', 'scene-map__grid');
+      results.append(grid);
+      for (const [groupIndex, group] of groupSceneMap(gridEntries).entries()) {
+        const section = element('section', 'scene-map__section');
+        section.dataset.accent = String(Math.max(0, sectionOrder.indexOf(group.section)) % 2);
+        const sectionHeader = element('div', 'scene-map__section-header');
+        const groupTitle = element('h3', 'scene-map__section-title', group.section);
+        groupTitle.id = `${prefix}-group-${groupIndex}`;
+        section.setAttribute('aria-labelledby', groupTitle.id);
+        const count = element('span', 'scene-map__section-count', String(group.entries.length));
+        count.setAttribute('aria-label', `${group.entries.length} scenes`);
+        groupTitle.append(count);
+        const sectionHidden = visibility.sections.has(group.section);
+        const sectionControl = element('button', 'scene-map__manage', sectionHidden ? 'Restore section' : 'Hide section');
+        sectionControl.type = 'button';
+        sectionControl.setAttribute('aria-label', `${sectionHidden ? 'Restore' : 'Hide'} section ${group.section}${sectionHidden ? ' in' : ' from'} map`);
+        sectionControl.addEventListener('click', () => {
+          if (sectionHidden) visibility.sections.delete(group.section);
+          else visibility.sections.add(group.section);
+          writeSceneMapVisibility(storage, storageKey, visibility);
+          render();
+          showHiddenButton.focus();
+        });
+        sectionHeader.append(groupTitle, sectionControl);
+        const list = element('ol', 'scene-map__list');
+        for (const entry of group.entries) {
+          const item = element('li', 'scene-map__item');
+          const hidden = isHidden(entry);
+          const individuallyHidden = visibility.scenes.has(entry.id);
+          if (hidden) item.classList.add('scene-map__item--hidden');
+          const button = element('button', 'scene-map__destination');
+          button.type = 'button';
+          button.dataset.sceneId = entry.id;
+          button.disabled = hidden;
+          if (entry.index === current) {
+            item.classList.add('scene-map__item--current');
+            button.setAttribute('aria-current', 'location');
+          }
+          button.append(element('span', 'scene-map__scene-title', entry.title));
+          button.addEventListener('click', () => navigate(entry.index, 0));
+          item.append(button);
+          const itemControl = element('button', 'scene-map__manage scene-map__item-manage', individuallyHidden ? 'Restore' : 'Hide');
+          itemControl.type = 'button';
+          itemControl.disabled = sectionHidden && !individuallyHidden;
+          itemControl.setAttribute('aria-label', itemControl.disabled
+            ? `${entry.title} is hidden by section; restore the section first`
+            : `${individuallyHidden ? 'Restore' : 'Hide'} ${entry.title}${individuallyHidden ? ' in' : ' from'} map`);
+          itemControl.addEventListener('click', () => {
+            if (individuallyHidden) visibility.scenes.delete(entry.id);
+            else visibility.scenes.add(entry.id);
+            writeSceneMapVisibility(storage, storageKey, visibility);
+            render();
+            showHiddenButton.focus();
+          });
+          item.append(itemControl);
+          list.append(item);
+        }
+        section.append(sectionHeader, list);
+        grid.append(section);
+      }
     }
   }
 
@@ -244,8 +258,8 @@ export function installSceneMap({ scenes, getIndex, jump }: SceneMapOptions) {
       return;
     }
     if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
-    const destinations = [...results.querySelectorAll<HTMLButtonElement>('.scene-map__destination, .scene-map__step')]
-      .filter((button) => !button.disabled && !button.closest('details:not([open])'));
+    const destinations = [...results.querySelectorAll<HTMLButtonElement>('.scene-map__destination')]
+      .filter((button) => !button.disabled);
     if (event.target === search && event.key === 'Enter' && destinations[0]) {
       event.preventDefault();
       destinations[0].click();
@@ -287,10 +301,6 @@ export function installSceneMap({ scenes, getIndex, jump }: SceneMapOptions) {
         summary: scene.dataset.summary?.trim() || '',
         featured: scene.hasAttribute('data-featured')
           && !['false', '0'].includes(scene.dataset.featured?.trim().toLowerCase() || ''),
-        steps: [...scene.querySelectorAll<HTMLElement>('[data-reveal]')].map((reveal, step) => {
-          const text = reveal.getAttribute('aria-label')?.trim() || reveal.textContent?.trim();
-          return text ? text.replace(/\s+/gu, ' ').slice(0, 100) : `Reveal ${step + 1}`;
-        }),
       }));
       search.value = '';
       render();

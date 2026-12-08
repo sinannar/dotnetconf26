@@ -309,6 +309,8 @@ kbd {
   gap: 1rem;
 }
 
+.highlight-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
+
 .overview-card {
   position: relative;
   display: flex;
@@ -361,11 +363,11 @@ kbd {
 .section-card .card-arrow { position: absolute; top: 1.35rem; right: 1.4rem; }
 .card-brand-icon { width: 2rem; height: 2rem; margin-bottom: -.1rem; object-fit: contain; }
 
-.highlight-card { min-height: 15rem; justify-content: space-between; }
+.highlight-card { min-height: 13rem; padding: clamp(1rem, 2vw, 1.35rem); justify-content: space-between; gap: .6rem; }
 .highlight-topline,
 .highlight-footer { display: flex; width: 100%; justify-content: space-between; gap: 1rem; }
 .highlight-topline > :last-child { color: #858494; }
-.highlight-card .card-title { font-size: clamp(1.45rem, 2.3vw, 2rem); }
+.highlight-card .card-title { font-size: clamp(1.1rem, 1.4vw, 1.35rem); }
 .highlight-footer { align-items: center; margin-top: .5rem; color: #d4bc8e; }
 .highlight-footer .card-arrow { font-size: 1.25rem; }
 .scene-highlights::before { border-color: #f8d89412; box-shadow: 0 0 0 3rem #e8bb5c06, 0 0 0 7rem #e8bb5c04; }
