@@ -4,7 +4,7 @@ summary: All Resources summarizes resource state, request activity, errors, p95 
 category: Dashboard
 published: 2026-12-06
 draft: false
-featured: true
+featured: false
 tags: [Aspire 17, dashboard, observability]
 sourceRefs:
   - sources/news/aspire-news.md#L34-L36@sha256:1e8dbecf2fb7d43e7129e03dbf163924b5094fbf2a2f4ea71a80647bbc873e50

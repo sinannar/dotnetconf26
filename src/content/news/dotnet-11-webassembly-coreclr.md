@@ -4,17 +4,18 @@ summary: WebCIL V1 defaults, native re-linking, minified release JavaScript, and
 category: WebAssembly
 published: 2026-12-06
 draft: false
-featured: true
+featured: false
 tags: [.NET 11, WebAssembly, CoreCLR]
 sourceRefs:
-  - sources/news/dotnet-news.md#L173-L177@sha256:a59beda1a07e634ebd409f314be7a404f563fa3d0d34f1bdd1644cc12f91d614
+  - sources/news/dotnet-runtime-news.md#L172-L176@sha256:8370e52624ee9e1008f75677d334f4eddc39841f019f80340754dd1251b8792c
 links:
   - label: .NET 11 runtime news
     url: https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/runtime
 reveals:
-  - WebCIL V1 becomes the default for CoreCLR WASM builds.
-  - Emscripten native re-linking supports custom native code.
-  - Release JavaScript is minified and NativeAOT preserves package satellites.
+  - WebCIL V1 is the default for CoreCLR WASM builds; the header gains a TableBase field (28 to 32 bytes) and both Mono and CoreCLR readers accept V0 and V1.
+  - Native re-linking works for CoreCLR WASM apps through a full Emscripten-based pipeline, including custom native code via NativeFileReference.
+  - Browser CoreCLR Release builds ship minified JavaScript.
+  - NativeAOT publish for WASM no longer drops package satellite assemblies, which fixes localization for AOT-published apps that depend on packages such as System.CommandLine.
 speakerNotes:
   talkingPoints:
     - This slide moves from browser compatibility to the build and packaging pipeline.

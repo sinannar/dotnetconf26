@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { displayDate } from '../lib/content';
 import { selectDeck, type DeckReference } from '../lib/deck';
 import AttributedImage from '../components/AttributedImage.astro';
+import { brandLogo, sectionBrand } from '../lib/section-theme';
 import { withBase } from '../lib/urls';
 import '../styles/global.css';
 import '../styles/keynote.css';
@@ -81,6 +82,11 @@ const contentScenes = selectDeck([
     source: 'News',
   })),
 ], siteConfig.presentation);
+type ContentScene = (typeof contentScenes)[number];
+// Source bullets duplicate explicit reveals, so they only fill the side panel when a scene has none.
+const showPoints = (scene: ContentScene) => scene.visual.points.length > 0 && scene.reveals.length === 0;
+const hasEvidence = (scene: ContentScene) =>
+  !!scene.image || scene.visual.blocks.length > 0 || showPoints(scene);
 const sections = [...new Set(contentScenes.map((scene) => scene.section))]
   .map((name) => ({
     name,
@@ -190,16 +196,14 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                       class:list={[
                         'overview-card',
                         'section-card',
-                        section.name === '.NET 11' ? 'section-dotnet' : section.name === 'Aspire 17' ? 'section-aspire' : '',
+                        sectionBrand(section.name) && `section-${sectionBrand(section.name)}`,
                       ]}
                       type="button"
                       data-jump-scene={firstScene.id}
                       aria-label={`Jump to ${section.name}`}
                     >
-                      {section.name === '.NET 11' ? (
-                        <img class="card-brand-icon" src={withBase('/brands/dotnet-logo.png')} alt="" />
-                      ) : section.name === 'Aspire 17' ? (
-                        <img class="card-brand-icon" src={withBase('/brands/aspire-logo.svg')} alt="" />
+                      {sectionBrand(section.name) ? (
+                        <img class="card-brand-icon" src={withBase(brandLogo[sectionBrand(section.name)!])} alt="" />
                       ) : (
                         <span class="card-index brand-card-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                       )}
@@ -243,7 +247,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                     class:list={[
                       'overview-card',
                       'highlight-card',
-                      scene.section === '.NET 11' ? 'section-dotnet' : scene.section === 'Aspire 17' ? 'section-aspire' : '',
+                      sectionBrand(scene.section) && `section-${sectionBrand(scene.section)}`,
                     ]}
                     type="button"
                     data-jump-scene={scene.id}
@@ -272,7 +276,8 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                 'scene',
                 'scene-content',
                 scene.source === 'Docs' ? 'scene-doc' : 'scene-news',
-                scene.section === '.NET 11' ? 'theme-dotnet' : scene.section === 'Aspire 17' ? 'theme-aspire' : '',
+                sectionBrand(scene.section) && `theme-${sectionBrand(scene.section)}`,
+                !hasEvidence(scene) && 'scene-solo',
               ]}
               data-scene={scene.id}
               data-section={scene.section}
@@ -285,12 +290,14 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
               <div class="scene-inner">
                 <div class="scene-copy">
                   <p class="scene-kicker scene-brand-kicker">
-                    <img
-                      class="brand-chip"
-                      src={withBase(scene.section === '.NET 11' ? '/brands/dotnet-logo.png' : '/brands/aspire-logo.svg')}
-                      alt=""
-                      aria-hidden="true"
-                    />
+                    {sectionBrand(scene.section) && (
+                      <img
+                        class="brand-chip"
+                        src={withBase(brandLogo[sectionBrand(scene.section)!])}
+                        alt=""
+                        aria-hidden="true"
+                      />
+                    )}
                     <span>{scene.type} <span aria-hidden="true">·</span> {scene.category}{scene.meta && ` · ${scene.meta}`}</span>
                   </p>
                   <h2>{scene.title}</h2>
@@ -329,6 +336,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                     </div>
                   )}
                 </div>
+                {hasEvidence(scene) && (
                 <div class:list={['scene-material', scene.image && scene.visual.blocks.length > 0 && 'scene-material-has-code']}>
                   {scene.image && scene.visual.blocks.length > 0 && scene.visual.actions.length > 0 ? (
                     <div class="scene-story" aria-label={`Story for ${scene.title}`}>
@@ -351,7 +359,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                           ))}
                         </div>
                       )}
-                      {scene.visual.points.length > 0 && (
+                      {showPoints(scene) && (
                         <ul class="scene-source-points">
                           {scene.visual.points.map((point) => <li>{point}</li>)}
                         </ul>
@@ -359,6 +367,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                     </div>
                   )}
                 </div>
+                )}
               </div>
             </section>
           ))}

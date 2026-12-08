@@ -7,14 +7,16 @@ draft: false
 featured: true
 tags: [.NET 11, JIT, performance]
 sourceRefs:
-  - sources/news/dotnet-news.md#L82-L93@sha256:a59beda1a07e634ebd409f314be7a404f563fa3d0d34f1bdd1644cc12f91d614
+  - sources/news/dotnet-runtime-news.md#L80-L92@sha256:8370e52624ee9e1008f75677d334f4eddc39841f019f80340754dd1251b8792c
 links:
   - label: .NET 11 runtime news
     url: https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/runtime
 reveals:
-  - Common bounds checks and redundant checked contexts disappear.
-  - Constant branches, casts, and numeric operations become more direct.
-  - New x86 and Arm vector opportunities expand hardware-specific code generation.
+  - Bounds checks are eliminated for an index plus a constant compared against a length, and for index-from-end access such as values[^1].
+  - Redundant checked arithmetic contexts are removed, small multi-target switch expressions fold into branchless checks, and a conditional select with identical constant branches folds to that constant.
+  - uint to float or double casts are faster on pre-AVX-512 x86, Math.BigMul(long, long, out long) uses a single MUL instruction on x64, and unchecked float to small-integer conversions saturate.
+  - New Arm SVE2 ShiftRightLogicalNarrowingSaturate intrinsics and AVX-VNNI-512 intrinsics are available, and Vector<T> is passed by reference when the runtime is compiled with SVE.
+  - The single-instruction-group prolog restriction is removed, avoiding fallback paths for complex prologs.
 speakerNotes:
   talkingPoints:
     - The supplied update lists a broad JIT pass rather than one isolated optimization.

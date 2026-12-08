@@ -31,7 +31,4 @@ aspire init --language go
 
 ## Inspect the generated SDK
 
-```shell
-aspire sdk export --language go
-aspire docs api search --language go
-```
+Export the generated Go SDK's API with `aspire sdk export --language go`, and search Go API reference content with `aspire docs api search --language go`.

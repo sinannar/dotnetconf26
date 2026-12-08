@@ -4,7 +4,7 @@ summary: APIM provisions only during aspire deploy, along with the APIs, backend
 category: Integrations
 published: 2026-12-06
 draft: false
-featured: true
+featured: false
 tags: [Aspire 17, API Management, Azure]
 sourceRefs:
   - sources/news/aspire-news.md#L236-L256@sha256:1e8dbecf2fb7d43e7129e03dbf163924b5094fbf2a2f4ea71a80647bbc873e50
@@ -25,15 +25,20 @@ speakerNotes:
 ## Declare APIM and a backend
 
 ```csharp
+var builder = DistributedApplication.CreateBuilder(args);
 var environment = builder.AddAzureContainerAppEnvironment("env");
 var catalog = builder.AddDotnetProject("catalog", "../Catalog/Catalog.csproj")
     .WithComputeEnvironment(environment)
     .WithExternalHttpEndpoints();
-
 var apim = builder.AddAzureApiManagement("apim", new()
 {
     PublisherEmail = "api-owners@example.com",
     PublisherName = "Contoso APIs",
 });
-apim.AddApi("catalog-api", catalog, path: "catalog", subscriptionRequired: false);
+apim.AddApi(
+    "catalog-api",
+    catalog,
+    path: "catalog",
+    subscriptionRequired: false);
+builder.Build().Run();
 ```

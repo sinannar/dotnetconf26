@@ -611,6 +611,10 @@ kbd {
 .section-aspire .brand-card-index { color: #8ce8e0; font-size: 1.65rem; }
 .scene-content h2 { font-size: clamp(2.7rem, 7vw, 6rem); }
 .scene-content .scene-summary { max-width: 48rem; }
+.scene-content.scene-solo .scene-inner { grid-template-columns: minmax(0, 62rem); justify-content: center; }
+.scene-solo .scene-reveals li { padding-block: 1rem; font-size: clamp(1.05rem, 1.55vw, 1.3rem); line-height: 1.5; }
+.scene-solo .scene-reveals li::before { top: 1rem; }
+.scene-solo .scene-summary { font-size: clamp(1.1rem, 1.7vw, 1.4rem); }
 .scene-content:has(.scene-story) .scene-summary { display: none; }
 .scene-content:has(.scene-story) .text-link { display: none; }
 .scene-detail { max-width: 42rem; margin: 2rem 0; padding: 1.1rem 1.4rem; border: 1px solid #ffffff26; border-radius: 1rem; background: #ffffff09; }

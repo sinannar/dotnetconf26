@@ -12,9 +12,9 @@ interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   title: '.NET Conf recap',
-  description: 'A recap of .NET 11 Runtime Async and Aspire 17 updates.',
+  description: 'A recap of .NET 11 (runtime, libraries and SDK), C# 15 and Aspire 17 updates.',
   author: '.NET Conf',
-  tagline: '.NET 11 runtime-native async and a resource-centered Aspire 17 experience.',
+  tagline: '.NET 11 across runtime, libraries and SDK, plus C# 15 and a resource-centered Aspire 17.',
   primaryLink: {
     label: 'Explore the updates',
     href: '/news/',
@@ -26,7 +26,7 @@ export const siteConfig: SiteConfig = {
   presentation: {
     sections: [
       {
-        name: '.NET 11',
+        name: '.NET 11 Runtime',
         items: [
           'news/dotnet-11-runtime-async',
           'news/dotnet-11-live-stack-traces',
@@ -38,6 +38,41 @@ export const siteConfig: SiteConfig = {
           'news/dotnet-11-webassembly-browser',
           'news/dotnet-11-webassembly-coreclr',
         ],
+      },
+      {
+        name: '.NET 11 Libraries',
+        items: [
+          'news/dotnet-11-libraries-process-run-capture',
+          'news/dotnet-11-libraries-process-lifecycle',
+          'news/dotnet-11-libraries-memory-streams',
+          'news/dotnet-11-libraries-text-unicode',
+          'news/dotnet-11-libraries-stringbuilder-movechunks',
+          'news/dotnet-11-libraries-utf-validation',
+          'news/dotnet-11-libraries-json-writer-reuse',
+          'news/dotnet-11-libraries-linq-outer-joins',
+          'news/dotnet-11-libraries-linq-tuple-joins',
+        ],
+      },
+      {
+        name: '.NET 11 SDK',
+        items: [
+          'news/dotnet-11-sdk-solution-filters',
+          'news/dotnet-11-sdk-file-based-include',
+          'news/dotnet-11-sdk-file-based-directives',
+          'news/dotnet-11-sdk-file-based-aot',
+          'news/dotnet-11-sdk-run-environment',
+          'news/dotnet-11-sdk-watch',
+          'news/dotnet-11-sdk-reference',
+          'news/dotnet-11-sdk-test',
+          'news/dotnet-11-sdk-mobile-testing',
+          'news/dotnet-11-sdk-nativeaot-cli',
+          'news/dotnet-11-sdk-containers',
+          'news/dotnet-11-sdk-cli-roundup',
+        ],
+      },
+      {
+        name: 'C# 15',
+        items: ['news/csharp-15-overview'],
       },
       {
         name: 'Aspire 17',

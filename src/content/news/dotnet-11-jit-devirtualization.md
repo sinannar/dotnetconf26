@@ -4,10 +4,10 @@ summary: Generic virtual calls, generic interface default methods, and Activator
 category: Runtime
 published: 2026-12-06
 draft: false
-featured: true
+featured: false
 tags: [.NET 11, JIT, interfaces, performance]
 sourceRefs:
-  - sources/news/dotnet-news.md#L104-L136@sha256:a59beda1a07e634ebd409f314be7a404f563fa3d0d34f1bdd1644cc12f91d614
+  - sources/news/dotnet-runtime-news.md#L103-L135@sha256:8370e52624ee9e1008f75677d334f4eddc39841f019f80340754dd1251b8792c
 links:
   - label: .NET 11 runtime news
     url: https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/runtime
@@ -31,6 +31,24 @@ speakerNotes:
 ```csharp
 IfaceGeneric<string> caller = new Caller<string>();
 Iface obj = Activator.CreateInstance<Impl>();
-caller.DefaultImpl(obj, "test");
-// Optimizes toward Console.WriteLine("test")
+caller.DefaultImpl(obj, "test"); // Can be optimized down to Console.WriteLine("test")
+
+interface Iface
+{
+    void GenericMethod<T>(T value);
+}
+
+interface IfaceGeneric<T>
+{
+    void DefaultImpl(Iface obj, T value) => obj.GenericMethod(value);
+}
+
+class Impl : Iface
+{
+    public void GenericMethod<T>(T value) => Console.WriteLine(value);
+}
+
+class Caller<T> : IfaceGeneric<T>
+{
+}
 ```

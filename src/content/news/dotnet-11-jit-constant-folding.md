@@ -4,10 +4,10 @@ summary: The JIT replaces compile-time string and span equality with a constant 
 category: Runtime
 published: 2026-12-06
 draft: false
-featured: true
+featured: false
 tags: [.NET 11, JIT, strings, performance]
 sourceRefs:
-  - sources/news/dotnet-news.md#L95-L102@sha256:a59beda1a07e634ebd409f314be7a404f563fa3d0d34f1bdd1644cc12f91d614
+  - sources/news/dotnet-runtime-news.md#L94-L101@sha256:8370e52624ee9e1008f75677d334f4eddc39841f019f80340754dd1251b8792c
 links:
   - label: .NET 11 runtime news
     url: https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/runtime

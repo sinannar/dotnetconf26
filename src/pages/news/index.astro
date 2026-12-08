@@ -1,7 +1,36 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { publishedNews, displayDate } from '../../lib/content';
+import { siteConfig } from '../../../site.config';
+import { publishedNews } from '../../lib/content';
 import { withBase } from '../../lib/urls';
 const news = await publishedNews();
+const byReference = new Map(news.map((item) => [`news/${item.id}`, item]));
+const groups = (siteConfig.presentation?.sections ?? [])
+  .map((section) => ({
+    name: section.name,
+    items: section.items.flatMap((reference) => byReference.get(reference) ?? []),
+  }))
+  .filter((group) => group.items.length > 0);
+const grouped = new Set(groups.flatMap((group) => group.items.map((item) => item.id)));
+const ungrouped = news.filter((item) => !grouped.has(item.id));
+if (ungrouped.length) groups.push({ name: groups.length ? 'More updates' : 'All updates', items: ungrouped });
+const anchor = (name: string) => `news-group-${name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`;
 ---
-<BaseLayout title="News"><p class="eyebrow">News</p><h1>What changed.</h1><div class="grid">{news.map((item) => <a class="card" href={withBase(`/news/${item.id}/`)}><p class="meta">{displayDate(item.data.published)} · {item.data.category}</p><h2>{item.data.title}</h2><p>{item.data.summary}</p></a>)}</div></BaseLayout>
+<BaseLayout title="News">
+  <p class="eyebrow">News</p>
+  <h1>What changed.</h1>
+  {groups.map((group) => (
+    <section aria-labelledby={anchor(group.name)}>
+      <h2 id={anchor(group.name)}>{group.name} <span class="meta">{group.items.length}</span></h2>
+      <div class="grid">
+        {group.items.map((item) => (
+          <a class="card" href={withBase(`/news/${item.id}/`)}>
+            <p class="meta">{item.data.category}</p>
+            <h3>{item.data.title}</h3>
+            <p>{item.data.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+</BaseLayout>

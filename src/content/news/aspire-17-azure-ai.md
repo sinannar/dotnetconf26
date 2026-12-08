@@ -4,7 +4,7 @@ summary: New Aspire Azure AI packages register OpenAI SDK and AI Project clients
 category: Integrations
 published: 2026-12-06
 draft: false
-featured: true
+featured: false
 tags: [Aspire 17, Azure AI, OpenAI, Foundry]
 sourceRefs:
   - sources/news/aspire-news.md#L213-L219@sha256:1e8dbecf2fb7d43e7129e03dbf163924b5094fbf2a2f4ea71a80647bbc873e50

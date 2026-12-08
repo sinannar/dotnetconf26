@@ -4,17 +4,19 @@ summary: .NET 11 adds JIT, suspension, continuation, task-factory, tiering, and 
 category: Runtime
 published: 2026-12-06
 draft: false
-featured: true
+featured: false
 tags: [.NET 11, runtime, async, performance]
 sourceRefs:
-  - sources/news/dotnet-news.md#L71-L80@sha256:a59beda1a07e634ebd409f314be7a404f563fa3d0d34f1bdd1644cc12f91d614
+  - sources/news/dotnet-runtime-news.md#L69-L77@sha256:8370e52624ee9e1008f75677d334f4eddc39841f019f80340754dd1251b8792c
 links:
   - label: .NET 11 runtime news
     url: https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/runtime
 reveals:
-  - The JIT produces a dedicated runtime-async path.
-  - Suspension points, continuations, and factories get optimized.
-  - Tiered compilation and tail-await paths continue the async optimization.
+  - The JIT compiles a dedicated runtime-async version of a synchronous, task-returning method instead of delegating through a thunk.
+  - Suspension points are tail-merged for smaller generated code, continuations for runtime-async callable task thunks are cached and reused, and already-pooled methods opt out.
+  - Async versions flow through tiered compilation, so hot async methods get tier 1 optimizations after warm-up.
+  - The JIT recognizes Task.FromResult, Task.CompletedTask and ValueTask.FromResult and folds them into faster async paths.
+  - Implicit tailcalls are enabled again when a method directly returns another async result, and await Task.Yield() avoids extra allocations.
 speakerNotes:
   talkingPoints:
     - Runtime Async is more than a stack-trace presentation change; the supplied source also lists optimizations across the JIT and runtime.

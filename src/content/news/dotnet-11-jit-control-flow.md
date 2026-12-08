@@ -4,10 +4,10 @@ summary: The JIT removes bounds checks, branch tests, and duplicate conditions a
 category: Runtime
 published: 2026-12-06
 draft: false
-featured: true
+featured: false
 tags: [.NET 11, JIT, control flow, performance]
 sourceRefs:
-  - sources/news/dotnet-news.md#L138-L163@sha256:a59beda1a07e634ebd409f314be7a404f563fa3d0d34f1bdd1644cc12f91d614
+  - sources/news/dotnet-runtime-news.md#L137-L161@sha256:8370e52624ee9e1008f75677d334f4eddc39841f019f80340754dd1251b8792c
 links:
   - label: .NET 11 runtime news
     url: https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/runtime
@@ -31,7 +31,7 @@ speakerNotes:
 ```csharp
 if (!span.IsEmpty && span[0] == value)
 {
-    // The bounds check on span[0] is eliminated.
+    // The bounds check on span[0] is now eliminated.
 }
 ```
 
@@ -40,9 +40,10 @@ if (!span.IsEmpty && span[0] == value)
 ```csharp
 if (x > 0)
 {
-    if (x > 1) S();
+    if (x > 1) S();  // The outer x > 0 check is folded away.
 }
 
 int y = condition ? 1 : 2;
-if (y == 1) A(); else B();
+if (y == 1) A(); else B();  // The y == 1 test is eliminated;
+                             // each branch of the ternary goes directly to A() or B().
 ```

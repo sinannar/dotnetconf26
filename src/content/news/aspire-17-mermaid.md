@@ -4,7 +4,7 @@ summary: aspire describe can export the same resource graph as Mermaid for pull 
 category: Dashboard
 published: 2026-12-06
 draft: false
-featured: true
+featured: false
 tags: [Aspire 17, dashboard, Mermaid]
 sourceRefs:
   - sources/news/aspire-news.md#L105-L112@sha256:1e8dbecf2fb7d43e7129e03dbf163924b5094fbf2a2f4ea71a80647bbc873e50

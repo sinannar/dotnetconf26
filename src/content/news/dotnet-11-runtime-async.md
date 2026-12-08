@@ -7,7 +7,7 @@ draft: false
 featured: true
 tags: [.NET 11, runtime, async]
 sourceRefs:
-  - sources/news/dotnet-news.md#L3-L14@sha256:a59beda1a07e634ebd409f314be7a404f563fa3d0d34f1bdd1644cc12f91d614
+  - sources/news/dotnet-runtime-news.md#L3-L12@sha256:8370e52624ee9e1008f75677d334f4eddc39841f019f80340754dd1251b8792c
 links:
   - label: .NET 11 runtime news
     url: https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/runtime

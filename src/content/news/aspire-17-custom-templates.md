@@ -4,7 +4,7 @@ summary: Test templates directly from a Git repository, pin a branch, or registe
 category: CLI
 published: 2026-12-06
 draft: false
-featured: true
+featured: false
 tags: [Aspire 17, CLI, templates]
 sourceRefs:
   - sources/news/aspire-news.md#L134-L150@sha256:1e8dbecf2fb7d43e7129e03dbf163924b5094fbf2a2f4ea71a80647bbc873e50
@@ -29,7 +29,6 @@ aspire new --template-repository https://github.com/Azure/aspire-templates
 ```
 
 ```shell
-aspire template source add azure \
-  --repository https://github.com/Azure/aspire-templates
+aspire template source add azure --repository https://github.com/Azure/aspire-templates
 aspire new
 ```

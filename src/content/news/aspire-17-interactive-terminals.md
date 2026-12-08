@@ -4,14 +4,14 @@ summary: Aspire can display interactive terminal applications alongside logs, le
 category: Dashboard
 published: 2026-12-06
 draft: false
-featured: true
+featured: false
 tags: [Aspire 17, dashboard, terminals]
 sourceRefs:
   - sources/news/aspire-news.md#L59-L60@sha256:1e8dbecf2fb7d43e7129e03dbf163924b5094fbf2a2f4ea71a80647bbc873e50
 reveals:
-  - Keep logs and interactive process input in the same dashboard.
-  - Respond to prompts and use terminal user interfaces.
-  - Stay inside the Aspire workflow while debugging the running process.
+  - The Aspire dashboard can display interactive terminal applications as well as logs.
+  - A terminal lets you type into a running process and respond to its prompts.
+  - You can use a terminal user interface (TUI) without leaving the dashboard.
 speakerNotes:
   talkingPoints:
     - This is the heading-level transition from terminal-capable resources to interactive terminal workflows.
