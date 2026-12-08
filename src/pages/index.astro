@@ -160,7 +160,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
               <button class="action action-secondary" type="button" data-jump-scene="sections">
                 Sections <span aria-hidden="true">☷</span>
               </button>
-              <a class="action action-secondary" href={siteConfig.primaryLink.href}>
+              <a class="action action-secondary" href={withBase(siteConfig.primaryLink.href)}>
                 {siteConfig.primaryLink.label} <span aria-hidden="true">↗</span>
               </a>
             </div>
