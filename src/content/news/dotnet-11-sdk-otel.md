@@ -23,7 +23,7 @@ reveals:
   - The motivation is to make the CLI NativeAOT-friendly.
 speakerNotes:
   talkingPoints:
-    - Nothing changes for users; the change removes a dependency that blocked NativeAOT.
+    - Nothing changes for users; the switch makes the CLI NativeAOT-friendly.
   technicalDetails:
     - Opt out with DOTNET_CLI_TELEMETRY_OPTOUT.
   transition: 'Next: A NativeAOT dotnet CLI starts almost instantly.'

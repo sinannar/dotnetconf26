@@ -26,7 +26,7 @@ speakerNotes:
     - Readable source can retain defensive checks that become redundant in the compiled body.
     - The compiler preserves the meaning while removing work it has already proved unnecessary.
   technicalDetails:
-    - The source specifically covers span.IsEmpty, nested predicates, and a condition tested immediately after a ternary assignment.
+    - The examples cover an empty-span guard, nested predicates and a test right after a ternary assignment.
     - These opportunities are especially visible after inlining.
   transition: 'Next: Make browser-hosted .NET easier to run and debug.'
 ---

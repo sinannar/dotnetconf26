@@ -17,14 +17,14 @@ links:
 reveals:
   - '**WebCIL payload loading:** The runtime can now load WebCIL payloads directly, improving compatibility with browser-based deployment scenarios.'
   - '**Better debugging symbols:** Symbol and stack trace quality for WebAssembly debugging has improved, making it easier to diagnose issues in browser-hosted .NET apps.'
-  - '`float[]`, `Span<float>`, and `ArraySegment<float>` marshaling: `float[]`, `Span<float>`, and `ArraySegment<float>` are now marshaled more directly across JavaScript boundaries, reducing overhead for interop-heavy code.'
+  - '**`float[]`, `Span<float>`, and `ArraySegment<float>` marshaling:** `float[]`, `Span<float>`, and `ArraySegment<float>` are now marshaled more directly across JavaScript boundaries, reducing overhead for interop-heavy code.'
 speakerNotes:
   talkingPoints:
-    - This slide covers browser-facing WebAssembly improvements rather than CoreCLR build packaging.
+    - These are browser-facing improvements; the next slide covers the CoreCLR build pipeline.
     - Direct WebCIL loading broadens browser deployment compatibility.
     - Improved symbols and direct float-buffer marshaling target debugging and JavaScript interop.
   technicalDetails:
-    - The source specifically names float[], Span<float>, and ArraySegment<float>.
+    - Direct marshaling covers float[], Span<float> and ArraySegment<float>.
   transition: 'Next: Strengthen CoreCLR on WebAssembly.'
 ---
 

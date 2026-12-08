@@ -26,7 +26,7 @@ speakerNotes:
     - Inlining lets it see both constant operands together.
     - It can replace the entire equality operation with true or false.
   technicalDetails:
-    - The source covers string.Equals, ReadOnlySpan<T>.SequenceEqual, string literals, const strings, and UTF-8 literals.
+    - The fold applies to string.Equals and ReadOnlySpan<T>.SequenceEqual over string literals, const string fields and UTF-8 literals.
   transition: 'Next: Remove interface dispatch when the type is known.'
 ---
 

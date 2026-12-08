@@ -33,7 +33,7 @@ speakerNotes:
     - Resource rows and tabs provide drill-in, while the application name returns to the table.
     - Error badges open structured logs filtered to errors.
   technicalDetails:
-    - Rows, All resources, and tabs are the supplied navigation entry points.
+    - Rows, All resources and tabs are the entry points for drilling in.
     - The application name in the header returns to the resource table.
   transition: 'Next: Read the health of the whole app.'
 ---

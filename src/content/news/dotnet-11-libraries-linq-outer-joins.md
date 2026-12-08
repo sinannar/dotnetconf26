@@ -1,6 +1,6 @@
 ---
-title: LeftJoin, RightJoin and FullJoin arrive in LINQ
-summary: New outer-join operators return tuples directly, so unmatched elements are easy to handle with deconstruction and pattern matching.
+title: LINQ adds FullJoin alongside LeftJoin and RightJoin
+summary: LINQ gains a new FullJoin, and the three outer-join operators return tuples that work with deconstruction and pattern matching.
 category: LINQ
 published: 2026-12-06
 draft: false

@@ -28,7 +28,7 @@ speakerNotes:
     - Mobile test projects follow the same dotnet test workflow as other projects.
   technicalDetails:
     - You can configure another framework supported by Microsoft.Testing.Platform instead of MSTest.
-  transition: 'Next: Container publishing updates.'
+  transition: 'Next: Container and tooling updates.'
 ---
 
 ## dotnet test support for mobile app testing

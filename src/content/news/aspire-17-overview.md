@@ -24,10 +24,10 @@ speakerNotes:
   talkingPoints:
     - Aspire 17 centers the development experience on the resources that make up an application.
     - The release spans the dashboard, CLI, AppHosts, editor tools, integrations, and deployment.
-    - Go AppHosts are identified as preview, while the source describes Kubernetes deployment packages as stable.
+    - Go AppHosts are in preview, while the Kubernetes deployment packages are stable.
   technicalDetails:
-    - The supplied source lists shell completion, environment-specific secrets, and team template, integration, and skill sources for the CLI.
-    - The source also lists TypeScript Azure Functions, Microsoft Entra ID, Azure API Management, Azure AI clients, and several integration updates.
+    - CLI additions include shell completion, environment-specific secrets, and team template, integration and skill sources.
+    - The release also covers TypeScript Azure Functions, Microsoft Entra ID, Azure API Management, Azure AI clients and several integration updates.
   transition: 'Next: This release introduces: tooling and workflow.'
 ---
 

@@ -27,7 +27,7 @@ speakerNotes:
     - Team integrations can live on a private or organizational NuGet feed.
     - Package patterns keep discovery focused on the intended hosting packages.
   technicalDetails:
-    - The source uses Team.Hosting.* as the illustrative package pattern.
+    - Team.Hosting.* is the illustrative package pattern.
     - The built-in source stays enabled unless explicitly disabled.
   transition: 'Next: Apply your team''s agent skills from Aspire.'
 ---

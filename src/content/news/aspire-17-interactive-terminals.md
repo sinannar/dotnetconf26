@@ -21,10 +21,10 @@ reveals:
   - A terminal lets you type into a running process, respond to its prompts, and use a terminal user interface (TUI) without leaving the dashboard.
 speakerNotes:
   talkingPoints:
-    - This is the heading-level transition from terminal-capable resources to interactive terminal workflows.
+    - 'Terminals in the dashboard go beyond logs: you can type into a running process and answer its prompts.'
     - A terminal can be a full TUI or an interactive prompt attached to a running resource.
   technicalDetails:
-    - This slide intentionally introduces the two following source subsections.
+    - 'The next two slides show two ways to open one: a resource terminal and the terminal dock.'
   transition: 'Next: Open a resource terminal.'
 ---
 

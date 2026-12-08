@@ -28,7 +28,7 @@ speakerNotes:
     - Devirtualization enables inlining and constant folding, turning the chain into direct output.
   technicalDetails:
     - Activator.CreateInstance<T>() is treated as having an exact type.
-    - Generic virtual methods and generic interface default methods are covered by the supplied source.
+    - Both generic virtual methods and default interface methods on generic interfaces can now be devirtualized.
   transition: 'Next: Let control flow prove checks away.'
 ---
 

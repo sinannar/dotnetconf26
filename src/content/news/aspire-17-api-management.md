@@ -25,7 +25,7 @@ speakerNotes:
     - API Management is a deploy-only resource, so local run remains unchanged.
     - The AppHost declares the environment, backend project, APIM resource, and API relation.
   technicalDetails:
-    - The source example adds a catalog project to Azure Container Apps.
+    - The example adds a catalog project to an Azure Container Apps environment and exposes it through APIM.
     - AddApi assigns the path and subscription requirement.
   transition: 'Next: Focused integration improvements.'
 ---

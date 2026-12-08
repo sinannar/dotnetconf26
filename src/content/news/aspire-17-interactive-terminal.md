@@ -24,11 +24,11 @@ image:
   licenseUrl: https://raw.githubusercontent.com/dotnet/aspire/main/LICENSE.TXT
 speakerNotes:
   talkingPoints:
-    - 'Reveal the source section in order: description, WithTerminal code, four workflow actions, then the terminal screenshot.'
+    - Step through the description, the WithTerminal code, the four workflow actions, then the terminal screenshot.
     - The process runs from the AppHost and becomes an interactive TUI inside the dashboard.
   technicalDetails:
     - The executable is python3 with -i and -q, followed by WithTerminal.
-    - The source includes a Hello from Aspire Python prompt example.
+    - The workflow ends by entering print("Hello from Aspire") at the Python prompt.
   transition: 'Next: Launch a terminal from a resource action.'
 ---
 

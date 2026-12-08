@@ -25,7 +25,7 @@ speakerNotes:
   talkingPoints:
     - The agenda, the technical session index and the playlist are the follow-up resources for the conference.
   technicalDetails:
-    - The playlist URL is reproduced exactly as in the source notes and should be checked before sharing.
+    - The playlist link opens the .NET Conf 2026 Keynote - .NET 11 Launch playlist.
   transition: That completes the recap.
 ---
 

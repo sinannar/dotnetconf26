@@ -26,7 +26,7 @@ speakerNotes:
     - Aspire can create a registration and service principal or reference an existing one.
     - Resource references inject the registration settings as environment variables.
   technicalDetails:
-    - The supplied example connects separate API and web app registrations.
+    - The example connects separate API and web app registrations and sets the web app’s redirect URIs.
     - This integration is identified as preview.
   transition: 'Next: Model API Management as a deploy resource.'
 ---

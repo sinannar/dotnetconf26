@@ -1,6 +1,6 @@
 ---
-title: Give each resource a terminal
-summary: Aspire 17 moves terminal-capable resources into a dedicated, resizable Terminals page.
+title: A dedicated Terminals page
+summary: Interactive resource terminals get their own resizable page that lists only terminal-capable resources and their replicas.
 category: Dashboard
 published: 2026-12-06
 draft: false

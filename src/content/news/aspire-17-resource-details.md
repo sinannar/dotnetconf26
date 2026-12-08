@@ -28,9 +28,9 @@ image:
 speakerNotes:
   talkingPoints:
     - Resource details narrows the view from the graph to one concrete service.
-    - The health, endpoint, output, logs, and telemetry for the frontend resource stay together.
+    - Health, endpoints, logs and telemetry for the frontend resource appear in one view.
   technicalDetails:
-    - The supplied example follows the frontend resource used to browse the catalog and check out.
+    - In the example, frontend is the store used to browse the catalog and check out.
   transition: 'Next: Follow one request across the app.'
 ---
 

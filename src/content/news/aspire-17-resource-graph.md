@@ -26,10 +26,10 @@ image:
   licenseUrl: https://raw.githubusercontent.com/dotnet/aspire/main/LICENSE.TXT
 speakerNotes:
   talkingPoints:
-    - This chapter is specifically about the shape of the application, not table rows or whole-app metrics.
-    - The supplied screenshot pairs the TestShop resource list with its dependency graph.
+    - The graph shows how the application fits together rather than listing rows.
+    - The screenshot shows the TestShop resource list next to its dependency graph.
   technicalDetails:
-    - The image and source section both refer specifically to the TestShop resource graph.
+    - The sample application in the graph is TestShop.
   transition: 'Next: Inspect one resource in context.'
 ---
 

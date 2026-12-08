@@ -28,7 +28,7 @@ speakerNotes:
     - Custom skill sources let teams deliver their own agent guidance alongside Aspire's built-in sources.
     - The selected agent receives the enabled skill set during initialization.
   technicalDetails:
-    - The source uses aspire agent init --skills aspire.
+    - Apply the enabled sources with aspire agent init --skills aspire.
   transition: 'Next: Start an AppHost in Go.'
 ---
 

@@ -23,9 +23,9 @@ reveals:
 speakerNotes:
   talkingPoints:
     - This is the first half of the release list, covering the developer-facing tooling.
-    - Each item has its own slide later in the chapter, except the tray companion, browser-origin references and TypeScript Azure Functions, which the source only mentions here.
+    - The tray companion, first-run telemetry guidance, browser-origin references, TypeScript Azure Functions and graduated APIs are mentioned only in this list; the other items have their own slides.
   technicalDetails:
-    - The source lists the tray companion as a preview feature.
+    - The tray companion is a preview feature.
   transition: 'Next: This release introduces: integrations and deployment.'
 ---
 

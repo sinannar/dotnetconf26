@@ -27,7 +27,7 @@ reveals:
   - To pre-select a device from the command line, use `dotnet watch --device <device-id>`.
 speakerNotes:
   talkingPoints:
-    - The Aspire integration connects this chapter to the Aspire section that follows.
+    - The Aspire integration links to the Aspire section later in the talk.
     - Mobile and MAUI projects get a device picker that flows into build and run.
   technicalDetails:
     - The device selection step calls the ComputeAvailableDevices MSBuild target.

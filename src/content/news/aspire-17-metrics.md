@@ -28,13 +28,12 @@ image:
   licenseUrl: https://raw.githubusercontent.com/dotnet/aspire/main/LICENSE.TXT
 speakerNotes:
   talkingPoints:
-    - This slide is limited to the Metrics experience and its matching screenshot.
     - Cards turn live instruments into a compact view with sparklines.
     - Grouping and pinning make the metrics view configurable around the investigation.
   technicalDetails:
-    - The supplied notes describe grouping by resource, meter, or instrument.
+    - Instruments can be grouped by resource, meter or instrument.
     - The resource list can be collapsed to provide more room for the cards.
-  transition: 'Next: Give each resource a terminal.'
+  transition: 'Next: A dedicated Terminals page.'
 ---
 
 ## Metrics

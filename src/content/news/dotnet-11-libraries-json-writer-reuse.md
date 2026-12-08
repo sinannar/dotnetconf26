@@ -14,8 +14,6 @@ sourceRefs:
 links:
   - label: .NET 11 libraries news
     url: https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/libraries
-  - label: Writer Reuse
-    url: https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/libraries#polymorphic-hierarchy-support
 reveals:
   - '`Reset` accepts a `JsonWriterOptions` together with either a `Stream` or `IBufferWriter<T>`.'
   - After you flush one JSON document, you can reuse or pool the writer with a different output target and different options instead of constructing another writer instance.
@@ -24,7 +22,7 @@ speakerNotes:
     - The same writer produces an indented document first and a compact one next.
   technicalDetails:
     - The sample calls stream.SetLength(0) before Reset.
-  transition: 'Next: LeftJoin, RightJoin and FullJoin arrive in LINQ.'
+  transition: 'Next: LINQ adds FullJoin alongside LeftJoin and RightJoin.'
 ---
 
 ## Writer reuse

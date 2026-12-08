@@ -23,7 +23,7 @@ speakerNotes:
   talkingPoints:
     - The sample includes a helpers file and a customer model, then calls them from the entry file.
   technicalDetails:
-    - Directives are written as
+    - 'Each directive is #:include followed by a relative file path.'
   transition: 'Next: Quoted values and metadata in file-based directives.'
 ---
 

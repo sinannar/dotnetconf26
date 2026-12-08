@@ -1,5 +1,5 @@
 ---
-title: Complete Aspire commands in any shell
+title: Shell completion for Bash, Fish, PowerShell and Zsh
 summary: Aspire 17 generates command completion for Bash, Fish, PowerShell, and Zsh.
 category: CLI
 published: 2026-12-06
@@ -23,7 +23,7 @@ reveals:
 speakerNotes:
   talkingPoints:
     - Shell completion removes the need to remember every Aspire command and option.
-    - The same feature is available across the four major shells named in the source.
+    - Completion works in Bash, Fish, PowerShell and Zsh.
   technicalDetails:
     - The Bash example writes aspire-completion.bash and loads it into the current session.
   transition: 'Next: Keep deployment secrets by environment.'

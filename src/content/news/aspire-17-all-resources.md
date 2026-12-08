@@ -32,8 +32,7 @@ speakerNotes:
     - The view combines current resource state with request traffic, errors, and latency.
     - View all opens recent errors or failed traces for deeper investigation.
   technicalDetails:
-    - The supplied notes identify slowest endpoints and busiest resources as part of the summary.
-    - This scene is paired only with the screenshot that depicts All Resources.
+    - The summary also surfaces the slowest endpoints and the busiest resources.
   transition: 'Next: See how the application connects.'
 ---
 

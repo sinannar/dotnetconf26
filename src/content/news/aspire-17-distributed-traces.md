@@ -29,9 +29,8 @@ speakerNotes:
   talkingPoints:
     - Distributed traces move from one resource to the path of a single request across the application.
     - The waterfall makes service and dependency timing visible in sequence.
-    - This chapter uses only the distributed-trace screenshot from the supplied source.
   technicalDetails:
-    - The source names frontend, catalog service, basket service, PostgreSQL, and Redis in the trace.
+    - The trace runs through the frontend, catalog service, basket service, PostgreSQL and Redis.
   transition: 'Next: Pin the metrics that matter.'
 ---
 

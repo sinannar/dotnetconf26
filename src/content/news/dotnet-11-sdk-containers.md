@@ -1,6 +1,6 @@
 ---
-title: Container publishing updates
-summary: Built-in container publishing adds multi-architecture Podman builds, platform-native runtimes, reproducible digests and TypeScript integration.
+title: Container and tooling updates
+summary: Container publishing adds multi-architecture Podman builds, platform-native runtimes and reproducible digests, and Razor Class Libraries integrate TypeScript outputs.
 category: Containers
 published: 2026-12-06
 draft: false

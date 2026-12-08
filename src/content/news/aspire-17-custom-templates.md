@@ -26,7 +26,7 @@ speakerNotes:
     - Teams can try or share templates without replacing Aspire's built-in choices.
     - A branch pin makes pre-merge template testing explicit.
   technicalDetails:
-    - The source uses Azure/aspire-templates as the example repository.
+    - The example repository is Azure/aspire-templates.
     - A persistent source is registered with aspire template source add.
   transition: 'Next: Publish team integrations into discovery.'
 ---

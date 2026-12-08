@@ -25,7 +25,7 @@ image:
   licenseUrl: https://raw.githubusercontent.com/dotnet/aspire/main/LICENSE.TXT
 speakerNotes:
   talkingPoints:
-    - 'Reveal the source section in order: description, two setup commands, four workflow actions, then the terminal dock screenshot.'
+    - Step through the description, the two setup snippets, the four workflow actions, then the terminal dock screenshot.
     - The command launches redis-cli inside the Redis container with connection details configured.
   technicalDetails:
     - Install Aspire.Hosting.Redis with aspire add.

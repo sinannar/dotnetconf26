@@ -23,9 +23,9 @@ reveals:
 speakerNotes:
   talkingPoints:
     - This is the second half of the release list, covering integrations and deployment.
-    - Kubernetes deployment, the default container images and the breaking changes appear only in this overview in the supplied notes.
+    - Kubernetes deployment, the updated default images and the breaking-change guidance are covered only in this list; the What’s new page has the details.
   technicalDetails:
-    - Default images named in the source are MongoDB 9.0, PostgreSQL 18.6 and Redis 8.10.
+    - The updated default images include MongoDB 9.0, PostgreSQL 18.6 and Redis 8.10.
   transition: 'Next: Upgrade Aspire with the CLI.'
 ---
 

@@ -21,7 +21,7 @@ reveals:
   - '**NativeAOT publish for WASM no longer drops package satellites:** Satellite assemblies from NuGet packages are now passed to ILC and pruned from the publish output, fixing localization for AOT-published apps that depend on packages such as `System.CommandLine`.'
 speakerNotes:
   talkingPoints:
-    - This slide moves from browser compatibility to the build and packaging pipeline.
+    - Now from browser compatibility to the build and packaging pipeline.
     - WebCIL V1 and native re-linking improve the CoreCLR WebAssembly artifact.
     - Minified JavaScript and retained package satellites improve release output and localization.
   technicalDetails:

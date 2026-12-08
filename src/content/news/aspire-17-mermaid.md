@@ -29,7 +29,7 @@ speakerNotes:
     - Run aspire describe --format mermaid.
     - The aspire resources alias accepts the same option.
     - Mermaid output cannot be combined with --follow.
-  transition: 'Next: Complete Aspire commands in any shell.'
+  transition: 'Next: Shell completion for Bash, Fish, PowerShell and Zsh.'
 ---
 
 ## Export the resource graph as Mermaid

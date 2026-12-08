@@ -33,7 +33,7 @@ speakerNotes:
   talkingPoints:
     - These are the pages the recap was built from; point the audience here for the full detail.
   technicalDetails:
-    - The blog link in the source points to page 2 of the .NET blog listing.
+    - The blog link opens page 2 of the .NET blog listing.
   transition: 'Next: Conference resources.'
 ---
 

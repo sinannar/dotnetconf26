@@ -25,7 +25,7 @@ reveals:
   - '**Tail-await optimizations:** Implicit tailcalls from async methods are enabled again when the method directly returns another async result, and `await Task.Yield()` avoids extra allocations in runtime-async paths.'
 speakerNotes:
   talkingPoints:
-    - Runtime Async is more than a stack-trace presentation change; the supplied source also lists optimizations across the JIT and runtime.
+    - Runtime Async is more than a stack-trace change; it also brings optimizations across the JIT and runtime.
     - Smaller generated code, reused continuations, and direct factory paths reduce async machinery around the application work.
     - Async versions now participate in tiered compilation, allowing hot paths to receive stronger optimization after warm-up.
   technicalDetails:

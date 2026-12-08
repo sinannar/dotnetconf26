@@ -22,7 +22,7 @@ speakerNotes:
   talkingPoints:
     - Treat the CLI update and project update as two distinct steps.
     - Use the repository root for the project update command.
-    - The source refers to breaking-change guidance for project registration, Kubernetes deployment, and removed APIs, but does not provide the full guidance here.
+    - Check the breaking-change guidance for project registration, Kubernetes deployment and removed APIs before upgrading.
   technicalDetails:
     - Update the CLI with aspire update --self.
     - Update projects with aspire update from the repository root.
