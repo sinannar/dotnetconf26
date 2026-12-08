@@ -1,7 +1,10 @@
 # November updates
-
-[DotNet 11](sources/news/dotnet-news.md) and [Aspire 17](sources/news/aspire-news.md) has been introduced with lots of news.
-[C# 15](sources/news/csharp15.md)
+This Repo contains news as showned below
+- [DotNet 11 - Runtime](sources/news/dotnet-runtime-news.md)
+- [DotNet 11 - Libraries](sources/news/dotnet-libraries-news.md) 
+- [DotNet 11 - SDK](sources/news/dotnet-sdk-news.md)
+- [C# 15](sources/news/csharp15.md)
+- [Aspire 17](sources/news/aspire-news.md) 
 
 ## References
 - [DotNet Conference](https://dotnet.microsoft.com/en-us/conf)
@@ -10,3 +13,8 @@
 - [What's New in C# 15](https://learn.microsoft.com/en-nz/dotnet/csharp/whats-new/csharp-15)
 - [What's New in DotNet 11](https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/overview)
 - [What's New in Aspire 17](https://aspire.dev/whats-new/aspire-17/)
+
+## Conference
+- [agenda](https://www.dotnetconf.net/agenda)
+- [index](https://github.com/dotnetConf/2026/tree/main/Technical)
+- [playlist](https://www.youtube.com/playlist?list=PLJL9Ln_f6sGM)
