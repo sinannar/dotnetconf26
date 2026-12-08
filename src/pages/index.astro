@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { displayDate } from '../lib/content';
 import { selectDeck, type DeckReference } from '../lib/deck';
 import AttributedImage from '../components/AttributedImage.astro';
+import CodeBlock from '../components/CodeBlock.astro';
 import { brandLogo, sectionBrand } from '../lib/section-theme';
 import { withBase } from '../lib/urls';
 import '../styles/global.css';
@@ -320,10 +321,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                         <p class="scene-evidence-label">Run the setup</p>
                         <div class="scene-code-list">
                           {scene.visual.blocks.map((block) => (
-                            <div class="scene-code-block">
-                              <span>{block.language || 'Code'}</span>
-                              <pre><code>{block.code}</code></pre>
-                            </div>
+                            <CodeBlock code={block.code} language={block.language} />
                           ))}
                         </div>
                       </div>
@@ -352,10 +350,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                       {scene.visual.blocks.length > 0 && (
                         <div class="scene-code-list">
                           {scene.visual.blocks.map((block) => (
-                            <div class="scene-code-block">
-                              <span>{block.language || 'Code'}</span>
-                              <pre><code>{block.code}</code></pre>
-                            </div>
+                            <CodeBlock code={block.code} language={block.language} />
                           ))}
                         </div>
                       )}

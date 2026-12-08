@@ -1,0 +1,30 @@
+---
+import { Code } from 'astro:components';
+import type { ComponentProps } from 'astro/types';
+
+type CodeLanguage = ComponentProps<typeof Code>['lang'];
+
+interface Props {
+  code: string;
+  language?: string;
+}
+
+const { code, language = '' } = Astro.props;
+const known: Record<string, { lang: CodeLanguage; label: string }> = {
+  csharp: { lang: 'csharp', label: 'C#' },
+  cs: { lang: 'csharp', label: 'C#' },
+  sh: { lang: 'bash', label: 'Shell' },
+  shell: { lang: 'bash', label: 'Shell' },
+  bash: { lang: 'bash', label: 'Shell' },
+  log: { lang: 'log', label: 'Log' },
+  xml: { lang: 'xml', label: 'XML' },
+  json: { lang: 'json', label: 'JSON' },
+};
+const entry = known[language.toLowerCase()];
+const lang: CodeLanguage = entry?.lang ?? 'text';
+const label = entry?.label ?? (language || 'Code');
+---
+<div class:list={['scene-code-block', `code-${lang}`]}>
+  <span>{label}</span>
+  <Code code={code} lang={lang} theme="github-dark-dimmed" wrap />
+</div>

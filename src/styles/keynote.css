@@ -582,6 +582,27 @@ kbd {
   white-space: pre-wrap;
   word-break: break-word;
 }
+.scene-code-block pre.astro-code {
+  background:
+    linear-gradient(120deg, #0d2538, #07121d 65%),
+    #07121d !important;
+  white-space: pre-wrap;
+}
+.scene-code-block pre.astro-code code { display: block; counter-reset: none; }
+.scene-code-block > span::before {
+  display: inline-block;
+  width: .5rem;
+  height: .5rem;
+  margin-right: .45rem;
+  border-radius: 50%;
+  background: #8ed8ff;
+  content: "";
+  vertical-align: .05em;
+}
+.scene-code-block.code-bash > span::before { background: #7ee787; }
+.scene-code-block.code-csharp > span::before { background: #a78bfa; }
+.scene-code-block.code-log > span::before { background: #ffd37a; }
+.scene-code-block.code-bash pre.astro-code { border-color: #3fb95055; }
 .scene-source-points { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
 .scene-source-points li {
   position: relative;
