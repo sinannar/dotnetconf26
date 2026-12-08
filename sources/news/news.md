@@ -1,9 +1,8 @@
 # November updates
 This Repo contains news as showned below
-- Dotnet 11 Update News
-    1. [DotNet 11 - Runtime](sources/news/dotnet-runtime-news.md)
-    2. [DotNet 11 - Libraries](sources/news/dotnet-libraries-news.md) 
-    3.  [DotNet 11 - SDK](sources/news/dotnet-sdk-news.md)
+- [DotNet 11 - Runtime](sources/news/dotnet-runtime-news.md)
+- [DotNet 11 - Libraries](sources/news/dotnet-libraries-news.md) 
+- [DotNet 11 - SDK](sources/news/dotnet-sdk-news.md)
 - [C# 15](sources/news/csharp15.md)
 - [Aspire 17](sources/news/aspire-news.md) 
 
