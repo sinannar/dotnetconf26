@@ -72,7 +72,10 @@ if (scenes.length && controls && dialog && previous && next && sceneLabel && cou
     if (!window.innerHeight || window.matchMedia?.('(max-width: 900px)').matches) return;
     const pending = [...scene.querySelectorAll<HTMLElement>('[data-reveal][hidden]')];
     pending.forEach((element) => { element.hidden = false; });
-    const limit = window.innerHeight - controlsHeight() - 12;
+    // Keep columns clear of the footer link pinned to the bottom of the scene.
+    const footerLink = scene.querySelector<HTMLElement>(':scope > .scene-footer-link');
+    const footerSpace = footerLink?.offsetParent ? scene.getBoundingClientRect().bottom - footerLink.getBoundingClientRect().top + 8 : 0;
+    const limit = window.innerHeight - controlsHeight() - 12 - Math.max(0, footerSpace);
     const top = () => stage.getBoundingClientRect().top;
     for (const column of columns) {
       const fits = () => column.getBoundingClientRect().bottom - top() <= limit;
