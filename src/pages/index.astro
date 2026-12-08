@@ -1,10 +1,10 @@
 ---
 import { siteConfig } from '../../site.config';
 import { getCollection } from 'astro:content';
-import { displayDate } from '../lib/content';
 import { selectDeck, type DeckReference } from '../lib/deck';
 import AttributedImage from '../components/AttributedImage.astro';
 import CodeBlock from '../components/CodeBlock.astro';
+import InlineText from '../components/InlineText.astro';
 import { brandLogo, sectionBrand } from '../lib/section-theme';
 import { withBase } from '../lib/urls';
 import '../styles/global.css';
@@ -74,7 +74,7 @@ const contentScenes = selectDeck([
     detail: item.data.status,
     href: withBase(`/news/${item.id}/`),
     link: 'Read the update',
-    meta: displayDate(item.data.published),
+    meta: '',
     featured: item.data.featured,
     notes: item.data.speakerNotes,
     reveals: item.data.reveals,
@@ -305,7 +305,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                   <p class="scene-summary">{scene.summary}</p>
                   {scene.reveals.length > 0 && (
                     <ul class="scene-reveals" aria-label="Key points">
-                      {scene.reveals.map((reveal) => <li data-reveal>{reveal}</li>)}
+                      {scene.reveals.map((reveal) => <li data-reveal><InlineText text={reveal} /></li>)}
                     </ul>
                   )}
                   {scene.detail && <div class="scene-detail"><span>{scene.source === 'Docs' ? 'Keep in mind' : 'Status'}</span><p>{scene.detail}</p></div>}
@@ -317,7 +317,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                         {scene.visual.api && <code class="scene-api-call">{scene.visual.api}</code>}
                         <p>{scene.visual.intro}</p>
                       </div>
-                      <div class="scene-story-stage scene-story-setup" data-story-stage="1" data-reveal hidden>
+                      <div class="scene-story-stage scene-story-setup" data-story-stage="1" data-reveal>
                         <p class="scene-evidence-label">Run the setup</p>
                         <div class="scene-code-list">
                           {scene.visual.blocks.map((block) => (
@@ -325,7 +325,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                           ))}
                         </div>
                       </div>
-                      <div class="scene-story-stage scene-story-workflow" data-story-stage="2" data-reveal hidden>
+                      <div class="scene-story-stage scene-story-workflow" data-story-stage="2" data-reveal>
                         <p class="scene-evidence-label">Try the workflow</p>
                         <ol class="scene-story-actions">
                           {scene.visual.actions.map((action) => <li>{action}</li>)}
@@ -338,7 +338,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                 <div class:list={['scene-material', scene.image && scene.visual.blocks.length > 0 && 'scene-material-has-code']}>
                   {scene.image && scene.visual.blocks.length > 0 && scene.visual.actions.length > 0 ? (
                     <div class="scene-story" aria-label={`Story for ${scene.title}`}>
-                      <div class="scene-story-stage scene-story-image" data-story-stage="3" data-reveal hidden>
+                      <div class="scene-story-stage scene-story-image" data-story-stage="3" data-reveal>
                         <AttributedImage image={scene.image} />
                       </div>
                     </div>

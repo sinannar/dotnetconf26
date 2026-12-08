@@ -18,10 +18,15 @@ test('selected scenes and attributed news images build under a project base with
     cpSync(join(project, 'tests/fixtures/content-image/public/images/nested/pixel.png'), join(root, 'public/images/pixel.png'));
     const news = join(root, 'src/content/news/template-workflow.md');
     const image = 'image:\n  src: /images/pixel.png\n  alt: Example pixel\n  credit: Example creator\n  sourceUrl: https://example.com/image\n  licenseUrl: https://example.com/license\n';
-    writeFileSync(news, readFileSync(news, 'utf8').replace('---\ntitle:', `---\n${image}title:`));
+    writeFileSync(news, readFileSync(news, 'utf8').replace('draft: true', 'draft: false').replace('---\ntitle:', `---\n${image}title:`));
+    for (const name of ['getting-started', 'make-it-yours']) {
+      const doc = join(root, `src/content/docs/${name}.md`);
+      writeFileSync(doc, readFileSync(doc, 'utf8').replace('draft: true', 'draft: false'));
+    }
     writeFileSync(join(root, 'src/content/news/unpublished.md'), '---\ntitle: Secret draft marker\nsummary: Hidden\ncategory: Test\npublished: 2026-01-01\ndraft: true\n---\nHidden\n');
     const config = join(root, 'site.config.ts');
-    writeFileSync(config, readFileSync(config, 'utf8').replace("  sections: [", "  presentation: { sections: [{ name: 'Selected', items: ['news/template-workflow', 'news/unpublished', 'docs/getting-started'] }] },\n  sections: ["));
+    const selected = "  presentation: { sections: [{ name: 'Selected', items: ['news/template-workflow', 'news/unpublished', 'docs/getting-started'] }] },\n} as const;";
+    writeFileSync(config, readFileSync(config, 'utf8').replace(/  presentation: \{[\s\S]*?\n  \},\n\} as const;/, selected));
     const result = spawnSync('npm', ['run', 'build'], {
       cwd: root, encoding: 'utf8', env: { ...process.env, ASTRO_BASE: '/sample-presentation/', ASTRO_TELEMETRY_DISABLED: '1' }, timeout: 120000,
     });

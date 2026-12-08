@@ -176,7 +176,7 @@ export function installSceneMap({ scenes, getIndex, jump }: SceneMapOptions) {
       results.append(grid);
       for (const [groupIndex, group] of groupSceneMap(gridEntries).entries()) {
         const section = element('section', 'scene-map__section');
-        section.dataset.accent = String(Math.max(0, sectionOrder.indexOf(group.section)) % 5);
+        section.dataset.accent = String(Math.max(0, sectionOrder.indexOf(group.section)) % 6);
         const sectionHeader = element('div', 'scene-map__section-header');
         const groupTitle = element('h3', 'scene-map__section-title', group.section);
         groupTitle.id = `${prefix}-group-${groupIndex}`;

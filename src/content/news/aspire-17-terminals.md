@@ -5,13 +5,21 @@ category: Dashboard
 published: 2026-12-06
 draft: false
 featured: false
-tags: [Aspire 17, dashboard, terminals]
+tags:
+  - Aspire 17
+  - dashboard
+  - terminals
 sourceRefs:
-  - sources/news/aspire-news.md#L54-L58@sha256:1e8dbecf2fb7d43e7129e03dbf163924b5094fbf2a2f4ea71a80647bbc873e50
+  - sources/news/aspire-news.md#L54-L57@sha256:1e8dbecf2fb7d43e7129e03dbf163924b5094fbf2a2f4ea71a80647bbc873e50
+links:
+  - label: What's new in Aspire 17
+    url: https://aspire.dev/whats-new/aspire-17/
+  - label: Terminals page
+    url: https://aspire.dev/whats-new/aspire-17/#terminals-page
 reveals:
-  - Interactive terminals have their own Terminals page instead of sharing Console logs.
-  - The selector lists terminal-capable resources and their replicas, and terminals resize to fit the available space.
-  - Terminal host resources are always hidden from the resource list; turn on Show hidden resources to see them.
+  - Interactive resource terminals have their own Terminals page instead of sharing Console logs.
+  - The selector lists only terminal-capable resources and their replicas, and terminals resize to fit the available space.
+  - Terminal host resources are always hidden from the resource list. To see them, turn on Show hidden resources.
 speakerNotes:
   talkingPoints:
     - The Terminals page is dedicated to interactive resource terminals instead of sharing Console logs.
@@ -20,13 +28,11 @@ speakerNotes:
   technicalDetails:
     - Only terminal-capable resources and their replicas appear in the selector.
     - Enable Show hidden resources to include terminal host resources in the resource list.
-  transition: Close the Aspire chapter with the CLI commands that update the tool and projects.
+  transition: 'Next: Use interactive terminals in the dashboard.'
 ---
 
-## Dedicated terminals
+## Terminals page
 
-- Interactive terminals have their own page instead of sharing Console logs.
-- The selector lists terminal-capable resources and their replicas.
-- Terminals resize to fit the available space.
-- Terminal host resources are always hidden from the resource list.
-- Turn on Show hidden resources to reveal terminal hosts.
+Interactive resource terminals have their own Terminals page instead of sharing Console logs. The selector lists only terminal-capable resources and their replicas, and terminals resize to fit the available space.
+
+Terminal host resources are always hidden from the resource list. To see them, turn on Show hidden resources.

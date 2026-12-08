@@ -5,16 +5,21 @@ category: Runtime
 published: 2026-12-06
 draft: false
 featured: false
-tags: [.NET 11, JIT, control flow, performance]
+tags:
+  - .NET 11
+  - JIT
+  - control flow
+  - performance
 sourceRefs:
   - sources/news/dotnet-runtime-news.md#L137-L161@sha256:8370e52624ee9e1008f75677d334f4eddc39841f019f80340754dd1251b8792c
 links:
   - label: .NET 11 runtime news
     url: https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/runtime
 reveals:
-  - A non-empty span proves its first access is safe.
-  - An outer condition implied by an inner branch is removed.
-  - A test after a ternary assignment is routed directly to each branch.
+  - The JIT now picks up the `length != 0` assertion from an empty-span check and uses it to prove the bounds check on the first element succeeds.
+  - When an outer predicate is already implied by an inner branch, the JIT now removes the redundant outer check.
+  - Similarly, when code assigns a value in a conditional and then immediately tests it, the second test is eliminated.
+  - These optimizations are most visible after inlining, where guards from different methods land in the same compiled body.
 speakerNotes:
   talkingPoints:
     - The JIT combines facts from nearby guards and branches.
@@ -23,10 +28,12 @@ speakerNotes:
   technicalDetails:
     - The source specifically covers span.IsEmpty, nested predicates, and a condition tested immediately after a ternary assignment.
     - These opportunities are especially visible after inlining.
-  transition: With the runtime chapter complete, switch to Aspire's resource-centered developer experience.
+  transition: 'Next: Make browser-hosted .NET easier to run and debug.'
 ---
 
-## Prove the access
+## Eliminate checks the code already proves
+
+The JIT now picks up the `length != 0` assertion from an empty-span check and uses it to prove the bounds check on the first element succeeds:
 
 ```csharp
 if (!span.IsEmpty && span[0] == value)
@@ -35,7 +42,8 @@ if (!span.IsEmpty && span[0] == value)
 }
 ```
 
-## Remove redundant decisions
+### Redundant branch and test elimination
+When an outer predicate is already implied by an inner branch, the JIT now removes the redundant outer check. Similarly, when code assigns a value in a conditional and then immediately tests it, the second test is eliminated:
 
 ```csharp
 if (x > 0)
@@ -47,3 +55,5 @@ int y = condition ? 1 : 2;
 if (y == 1) A(); else B();  // The y == 1 test is eliminated;
                              // each branch of the ternary goes directly to A() or B().
 ```
+
+These optimizations are most visible after inlining, where guards from different methods land in the same compiled body.

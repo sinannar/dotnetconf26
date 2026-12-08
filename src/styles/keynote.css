@@ -603,6 +603,9 @@ kbd {
 .scene-code-block.code-csharp > span::before { background: #a78bfa; }
 .scene-code-block.code-log > span::before { background: #ffd37a; }
 .scene-code-block.code-bash pre.astro-code { border-color: #3fb95055; }
+.scene-code-block.code-log pre.astro-code { padding: .55rem .65rem; border-color: #ffd37a40; }
+.scene-code-block.code-log pre.astro-code code { font-size: clamp(.56rem, .72vw, .72rem); line-height: 1.5; }
+.scene-code-block.code-log + .scene-code-block.code-log { margin-top: -.25rem; }
 .scene-source-points { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
 .scene-source-points li {
   position: relative;
@@ -644,6 +647,20 @@ kbd {
 .scene-reveals { display: grid; gap: .6rem; margin: 1.75rem 0; padding: 0; list-style: none; }
 .scene-reveals li { position: relative; padding: .85rem 1rem .85rem 2.8rem; border: 1px solid #ffffff1b; border-radius: .75rem; background: #ffffff08; color: #e4e3ec; }
 .scene-reveals li::before { position: absolute; top: .8rem; left: 1rem; color: #8ed8ff; content: "✳"; }
+.scene-reveals li { line-height: 1.5; overflow-wrap: anywhere; }
+.scene-reveals .inline-code {
+  padding: .08em .38em;
+  border: 1px solid #55c9ff3d;
+  border-radius: .35rem;
+  background: #07121dcc;
+  color: #cfeeff;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: .88em;
+  overflow-wrap: anywhere;
+}
+.scene-reveals strong { color: #ffffff; }
+.scene-reveals .inline-link { color: #92dcff; text-underline-offset: .2em; }
+.theme-aspire .scene-reveals .inline-code { border-color: #39d0c33d; color: #d4fbf6; }
 .text-link { color: #92dcff; text-underline-offset: .25em; }
 
 .content-visual {

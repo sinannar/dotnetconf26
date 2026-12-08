@@ -5,13 +5,21 @@ category: Integrations
 published: 2026-12-06
 draft: false
 featured: false
-tags: [Aspire 17, API Management, Azure]
+tags:
+  - Aspire 17
+  - API Management
+  - Azure
 sourceRefs:
   - sources/news/aspire-news.md#L236-L256@sha256:1e8dbecf2fb7d43e7129e03dbf163924b5094fbf2a2f4ea71a80647bbc873e50
+links:
+  - label: What's new in Aspire 17
+    url: https://aspire.dev/whats-new/aspire-17/
+  - label: Azure API Management (prerelease)
+    url: https://aspire.dev/integrations/cloud/azure/azure-api-management/azure-api-management-get-started/
 reveals:
-  - APIM is omitted during aspire run.
-  - aspire deploy provisions APIM and its declared children.
-  - APIs bind to compute-backed application resources without an execution-mode guard.
+  - APIM is a deploy-only resource.
+  - Aspire omits it during aspire run and provisions it when you run aspire deploy, along with the APIs, backends, policies, and other resources that you declare beneath it.
+  - You don’t need an execution-mode guard in your AppHost.
 speakerNotes:
   talkingPoints:
     - API Management is a deploy-only resource, so local run remains unchanged.
@@ -19,10 +27,12 @@ speakerNotes:
   technicalDetails:
     - The source example adds a catalog project to Azure Container Apps.
     - AddApi assigns the path and subscription requirement.
-  transition: APIM is the largest integration addition; several existing integrations also become more practical.
+  transition: 'Next: Focused integration improvements.'
 ---
 
-## Declare APIM and a backend
+## Azure API Management (prerelease)
+
+APIM is a deploy-only resource. Aspire omits it during aspire run and provisions it when you run aspire deploy, along with the APIs, backends, policies, and other resources that you declare beneath it. You don’t need an execution-mode guard in your AppHost.
 
 ```csharp
 var builder = DistributedApplication.CreateBuilder(args);

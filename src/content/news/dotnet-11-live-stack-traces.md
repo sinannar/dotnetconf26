@@ -1,34 +1,40 @@
 ---
 title: See the real async call chain
-summary: The Runtime Async example reduces visible live stack-trace infrastructure from 13 frames to five frames showing the actual call chain.
+summary: Live stack traces show what profilers, debuggers and new StackTrace() see during execution, using a three-method async sample.
 category: Runtime
 published: 2026-12-06
 draft: false
 featured: true
-tags: [.NET 11, debugging, stack traces]
+tags:
+  - .NET 11
+  - debugging
+  - stack traces
 sourceRefs:
-  - sources/news/dotnet-runtime-news.md#L14-L67@sha256:8370e52624ee9e1008f75677d334f4eddc39841f019f80340754dd1251b8792c
+  - sources/news/dotnet-runtime-news.md#L14-L41@sha256:8370e52624ee9e1008f75677d334f4eddc39841f019f80340754dd1251b8792c
 links:
   - label: .NET 11 runtime news
     url: https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/runtime
 reveals:
-  - A nested async call chain calls StackTrace.
-  - Without Runtime Async, state-machine infrastructure adds frames.
-  - With Runtime Async, the supplied trace shows the real five-method chain.
+  - 'The most visible improvement is in live stack traces: what profilers, debuggers, and `new StackTrace()` see during execution.'
+  - With compiler-generated async, each async method produces multiple frames from state-machine infrastructure.
+  - With Runtime Async, the actual methods appear directly on the call stack.
 speakerNotes:
   talkingPoints:
     - Live stack traces make the Runtime Async change visible rather than abstract.
-    - In the supplied example, runtime-native async removes the repeated state-machine builder frames.
-    - The comparison is intentionally scoped to this example; it is not a universal performance benchmark.
+    - 'The sample nests OuterAsync, MiddleAsync and InnerAsync and prints new StackTrace(fNeedFileInfo: true) from the innermost method.'
   technicalDetails:
-    - The sample opt-in is <Features>runtime-async=on</Features>.
-    - The methods in the sample are Main, OuterAsync, MiddleAsync, and InnerAsync, with InnerAsync creating the stack trace.
-  transition: The runtime work is concrete; now shift from execution diagnostics to the Aspire development experience.
+    - The sample comments note that runtime async is enabled with the Features property in the .csproj.
+  transition: 'Next: 13 frames versus 5.'
 ---
 
-## The sample call chain
+## Cleaner live stack traces
+
+The most visible improvement is in live stack traces—what profilers, debuggers, and new StackTrace() see during execution. With compiler-generated async, each async method produces multiple frames from state-machine infrastructure. With Runtime Async, the actual methods appear directly on the call stack.
 
 ```csharp
+// To enable runtime async, add the following to your .csproj:
+//   <Features>runtime-async=on</Features>
+
 await OuterAsync();
 
 static async Task OuterAsync()
@@ -49,11 +55,3 @@ static async Task InnerAsync()
     Console.WriteLine(new StackTrace(fNeedFileInfo: true));
 }
 ```
-
-## Without Runtime Async
-
-The supplied trace contains 13 frames. Repeated `AsyncMethodBuilderCore.Start<TStateMachine>` frames expose the compiler-generated state-machine infrastructure.
-
-## With Runtime Async
-
-The supplied trace contains five frames: `InnerAsync`, `MiddleAsync`, `OuterAsync`, `Main`, and the entry point. Those frames match the actual call chain in the sample.

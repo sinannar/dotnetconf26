@@ -5,17 +5,24 @@ category: LINQ
 published: 2026-12-06
 draft: false
 featured: true
-tags: [.NET 11, libraries, LINQ]
+tags:
+  - .NET 11
+  - libraries
+  - LINQ
 sourceRefs:
   - sources/news/dotnet-libraries-news.md#L128-L174@sha256:08203194b7c42866ebaace847090ffa6686ab94127967759c812a52bae38b213
 links:
   - label: .NET 11 libraries news
     url: https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/libraries
+  - label: LINQ join improvements
+    url: https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/libraries#linq-join-improvements
 reveals:
-  - LeftJoin returns all elements from the left (outer) sequence, with default for the inner element when nothing matches.
-  - RightJoin returns all elements from the right (inner) sequence, with default for the outer element when nothing matches.
-  - FullJoin returns all elements from both sequences, using default on either side when there is no match.
-  - The operators return tuples, so deconstruction and pattern matching work directly, and they are available on Enumerable, Queryable and AsyncEnumerable.
+  - LINQ adds join enhancements, including a new `FullJoin` operation and tuple-returning overloads for the existing `Join` and `GroupJoin` methods.
+  - These APIs are available on `Enumerable`, `Queryable`, and `AsyncEnumerable`.
+  - Because the three outer-join operations return tuples directly, you can work with them easily using pattern matching and deconstruction.
+  - '`Enumerable.LeftJoin` — Returns all elements from the left (outer) sequence. When there’s no matching element in the right (inner) sequence, the inner element is `default` (typically `null` for reference types).'
+  - '`Enumerable.RightJoin` — Returns all elements from the right (inner) sequence. When there’s no matching element in the left (outer) sequence, the outer element is `default` (typically `null` for reference types).'
+  - '`Enumerable.FullJoin` — Returns all elements from both sequences, using `default` on either side when there’s no match.'
 speakerNotes:
   talkingPoints:
     - The sample joins products to categories; one product has no category and one category has no product.
@@ -23,19 +30,18 @@ speakerNotes:
   technicalDetails:
     - FullJoin is new; the tuple-returning overloads extend Join and GroupJoin.
     - The default value is typically null for reference types.
-  transition: Next, tuple-returning Join and GroupJoin overloads.
+  transition: 'Next: Join and GroupJoin without a result selector.'
 ---
 
-## Outer joins that return tuples
+## LINQ join improvements
 
 LINQ adds join enhancements, including a new `FullJoin` operation and tuple-returning overloads for the existing `Join` and `GroupJoin` methods. These APIs are available on `Enumerable`, `Queryable`, and `AsyncEnumerable`.
 
-Because the three outer-join operations return tuples directly, you can work with them using pattern matching and deconstruction.
-
-- `Enumerable.LeftJoin` returns all elements from the left (outer) sequence. When there's no matching element in the right (inner) sequence, the inner element is `default`, typically `null` for reference types.
-- `Enumerable.RightJoin` returns all elements from the right (inner) sequence. When there's no matching element in the left (outer) sequence, the outer element is `default`, typically `null` for reference types.
-- `Enumerable.FullJoin` returns all elements from both sequences, using `default` on either side when there's no match.
-
+### LeftJoin, RightJoin, and FullJoin
+Because the three outer-join operations return tuples directly, you can work with them easily using pattern matching and deconstruction:
+- `Enumerable.LeftJoin` — Returns all elements from the left (outer) sequence. When there's no matching element in the right (inner) sequence, the inner element is `default` (typically `null` for reference types).
+- `Enumerable.RightJoin` — Returns all elements from the right (inner) sequence. When there's no matching element in the left (outer) sequence, the outer element is `default` (typically `null` for reference types).
+- `Enumerable.FullJoin` — Returns all elements from both sequences, using `default` on either side when there's no match.
 ```csharp
 var products = new List<(int Id, string Name, string? Category)>
 {

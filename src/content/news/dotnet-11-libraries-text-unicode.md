@@ -5,17 +5,31 @@ category: Text
 published: 2026-12-06
 draft: false
 featured: false
-tags: [.NET 11, libraries, text, Unicode]
+tags:
+  - .NET 11
+  - libraries
+  - text
+  - Unicode
 sourceRefs:
   - sources/news/dotnet-libraries-news.md#L72-L88@sha256:08203194b7c42866ebaace847090ffa6686ab94127967759c812a52bae38b213
 links:
   - label: .NET 11 libraries news
     url: https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/libraries
+  - label: Text, serialization, and data handling
+    url: https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/libraries#text-serialization-and-data-handling
+  - label: Base64 API reference
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.buffers.text.base64?view=net-11.0
+  - label: Rune API reference
+    url: https://learn.microsoft.com/en-us/dotnet/api/system.text.rune?view=net-11.0
+  - label: Polymorphic hierarchy support
+    url: https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/libraries#polymorphic-hierarchy-support
 reveals:
-  - String gains methods that accept Rune parameters, so you can search, replace and manipulate strings by Unicode scalar value.
-  - Char.Equals(Char, StringComparison) adds culture-aware or ordinal character comparison, and TextInfo.ToLower(Rune) and ToUpper(Rune) convert case for a single scalar value.
-  - New Base64 APIs and overloads provide comprehensive encoding and decoding support with better performance and flexibility than existing methods.
-  - For a C# closed hierarchy, the serializer can infer the derived types, including generic specializations, and assign deterministic discriminators.
+  - The `String` class now includes methods that accept `Rune` parameters, enabling you to search, replace, and manipulate strings using `Unicode` scalar values directly.
+  - The `Char` struct now includes a `Char.Equals(Char, StringComparison)` method that accepts a `StringComparison` parameter, allowing you to compare characters using culture-aware or ordinal comparisons.
+  - The `TextInfo` class now provides `TextInfo.ToLower(Rune)` and `TextInfo.ToUpper(Rune)` methods that accept Rune parameters, enabling you to perform case conversions on individual Unicode scalar values.
+  - .NET 11 adds new APIs and overloads to the existing [Base64](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.text.base64?view=net-11.0) type, providing comprehensive support for Base64 encoding and decoding. These additions offer improved performance and flexibility compared to existing methods.
+  - For a C# closed hierarchy, the serializer can infer the derived types, including generic specializations, and assign deterministic discriminators ([reference](https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/libraries#polymorphic-hierarchy-support)).
+  - '[`Rune`](https://learn.microsoft.com/en-us/dotnet/api/system.text.rune?view=net-11.0) represents a Unicode scalar value ([ U+0000..U+D7FF ], inclusive; or [ U+E000..U+10FFFF ], inclusive).'
 speakerNotes:
   talkingPoints:
     - Rune represents a Unicode scalar value, so string APIs can work on scalars directly.
@@ -23,21 +37,19 @@ speakerNotes:
   technicalDetails:
     - A Unicode scalar value is U+0000..U+D7FF or U+E000..U+10FFFF, inclusive.
     - The sample builds Rune values from code points, characters and a surrogate pair.
-  transition: Next, move text between StringBuilder instances without copying characters.
+  transition: 'Next: Move StringBuilder content without copying.'
 ---
 
-## Text, serialization and data handling
+## Text, serialization, and data handling
 
-- The `String` class now includes methods that accept `Rune` parameters, enabling you to search, replace, and manipulate strings using Unicode scalar values directly.
-- The `Char` struct now includes a `Char.Equals(Char, StringComparison)` method that accepts a `StringComparison` parameter, allowing culture-aware or ordinal comparisons.
-- The `TextInfo` class now provides `TextInfo.ToLower(Rune)` and `TextInfo.ToUpper(Rune)` methods for case conversion of individual Unicode scalar values.
-- .NET 11 adds new APIs and overloads to the existing `Base64` type, providing comprehensive support for Base64 encoding and decoding with improved performance and flexibility compared to existing methods.
-- For a C# closed hierarchy, the serializer can infer the derived types, including generic specializations, and assign deterministic discriminators.
+- The `String` class now includes methods that accept `Rune` parameters, enabling you to search, replace, and manipulate strings using `Unicode` scalar values directly
+- The `Char` struct now includes an `Char.Equals(Char, StringComparison)` method that accepts a `StringComparison` parameter, allowing you to compare characters using culture-aware or ordinal comparisons.
+- The `TextInfo` class now provides `TextInfo.ToLower(Rune)` and `TextInfo.ToUpper(Rune)` methods that accept Rune parameters, enabling you to perform case conversions on individual Unicode scalar values.
+- .NET 11 adds new APIs and overloads to the existing [Base64](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.text.base64?view=net-11.0) type, providing comprehensive support for [Base64](https://learn.microsoft.com/en-us/dotnet/api/system.buffers.text.base64?view=net-11.0) encoding and decoding. These additions offer improved performance and flexibility compared to existing methods
+- For a C# closed hierarchy, the serializer can infer the derived types, including generic specializations, and assign deterministic discriminators. [ref](https://learn.microsoft.com/en-nz/dotnet/core/whats-new/dotnet-11/libraries#polymorphic-hierarchy-support)
 
-## Rune struct
-
-`Rune` represents a Unicode scalar value (U+0000..U+D7FF, inclusive, or U+E000..U+10FFFF, inclusive).
-
+### Rune Struct
+Represents a Unicode scalar value ([ U+0000..U+D7FF ], inclusive; or [ U+E000..U+10FFFF ], inclusive).
 ```csharp
 Rune a = new Rune(0x0061); // LATIN SMALL LETTER A
 Rune b = new Rune(0x10421); // DESERET CAPITAL LETTER ER

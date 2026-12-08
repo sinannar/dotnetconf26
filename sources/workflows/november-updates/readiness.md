@@ -93,25 +93,35 @@ The source notes were split and extended, so the earlier evidence list above is 
 | `sources/news/csharp15-news.md` | `25e4ab51b70678df96165e2777754217a21ddd4852c23df67fb57b383879a19a` |
 | `sources/news/aspire-news.md` | `1e8dbecf2fb7d43e7129e03dbf163924b5094fbf2a2f4ea71a80647bbc873e50` |
 
-`sources/news/dotnet-news.md` no longer exists. The nine existing .NET 11 runtime pages now cite `dotnet-runtime-news.md` at corrected line ranges.
+`sources/news/dotnet-news.md` no longer exists. `dotnet-runtime-news.md` L182-L308 repeats `dotnet-sdk-news.md` line for line (verified), so SDK items cite the SDK file only.
+
+### Coverage pass (2026-12-08, second)
+
+Every source section is now presented in source order with its own slide, and the slide text is taken from the source lines rather than paraphrased:
+
+- Each page's `sourceRefs` cites the exact line ranges it presents. The strict audit confirms every reference hash and range resolves, and every fenced code block is verbatim from its cited lines.
+- Slide reveals, titles and code now carry the source wording, including identifiers, flags, versions and thanks to contributors. The remaining audit hits are link-only headings, the duplicated SDK tail and a stray `use` typo inside backticks at `dotnet-sdk-news.md` L80.
+- Previously dropped detail was added: the Aspire release overview (tray companion, Kubernetes, default images, breaking changes), the full Go AppHost tooling list, SVE2/AVX-VNNI/BigMul and other JIT items, the `dotnet watch` fixes, `dotnet test` output and cancellation, CLI roundups, OpenTelemetry, C# 15 feature names, and the references and conference links from `news.md`.
+- The invented publication date (2026-12-06 shared by all pages) is no longer shown on slides or news pages. It remains only as required frontmatter.
+- Eight Aspire screenshots are unchanged; reuse rights remain unverified.
 
 ### Configured presentation order
 
-1. `.NET 11 Runtime` (9 existing pages)
-2. `.NET 11 Libraries` (9 new pages, `news/dotnet-11-libraries-*`)
-3. `.NET 11 SDK` (12 new pages, `news/dotnet-11-sdk-*`)
-4. `C# 15` (1 page, `news/csharp-15-overview`)
-5. `Aspire 17` (25 existing pages)
+1. `.NET 11 Runtime` (11 pages)
+2. `.NET 11 Libraries` (11)
+3. `.NET 11 SDK` (16)
+4. `C# 15` (2)
+5. `Aspire 17` (28)
+6. `Resources` (2, from `news.md` references and conference links)
 
 ### Gaps and review notes
 
-- The C# 15 source lists feature names only (`csharp15-news.md` L4-L16 have empty descriptions). The slide states only that and says so in its speaker notes; add detail from the linked what's-new page after sourcing it.
-- Bullet-only pages previously repeated their reveals in a side panel. The page template now hides the source-bullet panel when a scene has reveals, and those reveals carry the specifics.
-- `featured` is limited to the pages used as highlights (about a dozen) instead of every page.
-- All 56 published pages were audited: every `sourceRefs` hash and range resolves, and every code block is verbatim from its cited lines. Images are unchanged and their reuse rights remain unverified.
-- Status: local build only; nothing deployed or committed.
+- `csharp15-news.md` lists feature names only (its section links are empty). The slide says so; add detail once those pages are sourced.
+- The blog link in `news.md` points at page 2 of the .NET blog listing and `news.md` links `csharp15.md`, which does not exist (the file is `csharp15-news.md`). Both are recorded as in the source.
+- All speaker notes are public. Pages whose notes are not source-specific carry only statements from the source.
+- Status: local build only; nothing deployed.
 
 ### Checks run
 
 - `npm run validate:sources -- --check-refs`, `npm run check`, `npm run build`: passed.
-- `npm test` and `npm run test:production`: each has one failure (`deck-image-build` and `starter overview and highlights link to real published scenes`) that also fails on the previous commit.
+- `npm test` (47) and `npm run test:production` (7): all pass. Two stale test assumptions were fixed: the fixture now publishes its own drafts and replaces the real presentation block.

@@ -1,0 +1,14 @@
+---
+import { inlineParts } from '../lib/inline';
+
+interface Props {
+  text: string;
+}
+
+const parts = inlineParts(Astro.props.text);
+---
+{parts.map((part) =>
+  part.type === 'code' ? <code class="inline-code">{part.value}</code>
+  : part.type === 'bold' ? <strong>{part.value}</strong>
+  : part.type === 'link' ? <a class="inline-link" href={part.href} target="_blank" rel="noopener noreferrer">{part.value}</a>
+  : part.value)}

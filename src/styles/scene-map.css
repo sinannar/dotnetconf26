@@ -50,6 +50,7 @@
 .scene-map__section[data-accent="2"] { --map-group-accent: #ffd37a; }
 .scene-map__section[data-accent="3"] { --map-group-accent: #ff9fc4; }
 .scene-map__section[data-accent="4"] { --map-group-accent: #72e6d2; }
+.scene-map__section[data-accent="5"] { --map-group-accent: #c3d86b; }
 .scene-map__section-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .55rem; border-bottom: 1px solid var(--map-group-accent); }
 .scene-map__section-title { display: flex; gap: .6rem; align-items: baseline; margin: .2rem 0; color: var(--map-group-accent); font-size: .95rem; overflow-wrap: anywhere; }
 .scene-map__section-count { color: var(--map-group-accent); font-size: .75rem; font-weight: 400; }
