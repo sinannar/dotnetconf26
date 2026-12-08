@@ -13,17 +13,55 @@ import '../styles/presenter.css';
   </head>
   <body class="presenter-page">
     <main class="presenter-layout">
-      <header class="presenter-header"><div><h1>Presenter view</h1><p id="presenter-status" role="status" aria-live="polite">Connecting locally…</p></div><div class="presenter-header-nav"><nav class="presenter-actions" aria-label="Presentation navigation"><button id="presenter-previous" type="button" disabled>← Previous</button><button id="presenter-home" type="button" disabled>Home</button><button id="presenter-next" type="button" disabled>Next →</button></nav><p class="presenter-muted">Arrow keys or Space: navigate · Home: first scene · N: notes · G: map</p></div><div class="presenter-header-timer"><span id="presenter-timer" aria-label="Elapsed time">00:00</span> <button id="presenter-reset" type="button">Reset timer</button></div></header>
+      <header class="presenter-header">
+        <div class="presenter-header-context">
+          <h1 class="presenter-visually-hidden">Presenter view</h1>
+          <p id="presenter-section" class="presenter-section">Presenter view</p>
+          <p id="presenter-status" role="status" aria-live="polite">Connecting locally…</p>
+        </div>
+        <div class="presenter-header-nav">
+          <nav class="presenter-actions" aria-label="Presentation navigation"><button id="presenter-previous" type="button" disabled>← Previous</button><button id="presenter-home" type="button" disabled>Home</button><button id="presenter-next" type="button" disabled>Next →</button></nav>
+          <p class="presenter-muted">Arrow keys or Space: navigate · 1–9: sections · Home: first scene · N: notes · G: map</p>
+        </div>
+        <div class="presenter-header-timer">
+          <div class="presenter-timer-line">
+            <span id="presenter-clock" class="presenter-clock" aria-label="Time of day">--:--</span>
+            <span id="presenter-timer" aria-label="Elapsed time" data-state="idle">00:00</span>
+          </div>
+          <div class="presenter-timer-controls">
+            <label class="presenter-target">Target <input id="presenter-target" type="number" min="5" max="240" step="1" value="47" inputmode="numeric" /> min</label>
+            <button id="presenter-pause" type="button" aria-pressed="false">Pause</button>
+            <button id="presenter-reset" type="button">Reset timer</button>
+          </div>
+        </div>
+      </header>
+      <section class="presenter-pace" aria-label="Pacing">
+        <div id="presenter-progress" class="presenter-progress"></div>
+        <p id="presenter-pace-text" class="presenter-pace-text">The timer starts when you first move.</p>
+      </section>
       <div class="presenter-grid">
-        <section class="presenter-preview"><h2>Current</h2><div class="presenter-frame"><iframe id="presenter-current" title="Current scene preview" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe></div><p id="presenter-position">Waiting for presentation…</p><p id="presenter-summary"></p></section>
-        <section class="presenter-next"><h2>Up next</h2><div class="presenter-frame" id="presenter-next-frame" hidden><iframe id="presenter-next-preview" title="Next scene preview" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe></div><p id="presenter-next-title">—</p></section>
+        <section class="presenter-preview"><h2>Current</h2><div class="presenter-frame"><iframe id="presenter-current" title="Current scene preview" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe></div><p id="presenter-position">Waiting for presentation…</p></section>
+        <section id="presenter-next-panel" class="presenter-next">
+          <h2>Up next <span id="presenter-next-badge" class="presenter-badge" hidden></span></h2>
+          <div class="presenter-frame" id="presenter-next-frame" hidden><iframe id="presenter-next-preview" title="Next scene preview" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe></div>
+          <p id="presenter-next-title" class="presenter-next-title">—</p>
+          <p id="presenter-next-detail" class="presenter-next-detail"></p>
+        </section>
         <section class="presenter-window-notes">
           <div class="presenter-sidebar-tabs" role="group" aria-label="Presenter sidebar">
             <button type="button" id="presenter-show-notes" aria-pressed="true" aria-controls="presenter-notes-view">Notes (N)</button>
             <button type="button" id="presenter-show-map" aria-pressed="false" aria-controls="presenter-map-view">Map (G)</button>
+            <span class="presenter-text-size" role="group" aria-label="Notes text size">
+              <button type="button" id="presenter-text-smaller" aria-label="Smaller notes text">A−</button>
+              <button type="button" id="presenter-text-larger" aria-label="Larger notes text">A+</button>
+            </span>
           </div>
-          <div id="presenter-notes-view"><h2>Speaker notes</h2><div id="presenter-notes"></div></div>
-          <div id="presenter-map-view" hidden><h2>Scene map</h2><div id="presenter-map" class="presenter-map"></div></div>
+          <div id="presenter-notes-view">
+            <h2 class="presenter-visually-hidden">Speaker notes</h2>
+            <div id="presenter-notes"></div>
+            <div class="presenter-transition"><h3>Transition</h3><p id="presenter-transition">—</p></div>
+          </div>
+          <div id="presenter-map-view" hidden><h2 class="presenter-visually-hidden">Scene map</h2><div id="presenter-map" class="presenter-map"></div></div>
         </section>
       </div>
     </main>

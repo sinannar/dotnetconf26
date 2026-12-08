@@ -35,9 +35,9 @@ test('built presenter window receives state, previews scenes, and sends navigati
     assert.deepEqual(channels[0].sent[0], { type: 'hello' });
     const state = {
       id: 'home', index: 0, count: 2, title: 'Home', summary: 'Opening', section: '',
-      step: 0, steps: 0, nextTitle: 'Next', nextId: 'next', nextStep: 0,
-      notes: { talkingPoints: ['A talking point'], technicalDetails: [], transition: '' },
-      scenes: [{ id: 'home', index: 0, title: 'Home', section: '' }, { id: 'next', index: 1, title: 'Next', section: 'Guide' }],
+      step: 0, steps: 0, nextTitle: 'Next', nextId: 'next', nextStep: 0, nextDetail: 'The guide begins',
+      notes: { talkingPoints: ['A talking point'], technicalDetails: [], transition: 'On to the guide' },
+      scenes: [{ id: 'home', index: 0, title: 'Home', section: '', steps: 0 }, { id: 'next', index: 1, title: 'Next', section: 'Guide', steps: 2 }],
     };
     channels[0].onmessage!({ data: { type: 'state', state, path: prefix } });
     const document = window.document;
@@ -45,6 +45,18 @@ test('built presenter window receives state, previews scenes, and sends navigati
     assert.match(document.querySelector('#presenter-notes')!.textContent || '', /A talking point/);
     assert.match(document.querySelector('iframe#presenter-current')!.getAttribute('src') || '', /preview=1.*#home/);
     assert.match(document.querySelector('iframe#presenter-next-preview')!.getAttribute('src') || '', /preview=1.*#next/);
+    assert.equal(document.querySelector('#presenter-section')!.textContent, 'Opening');
+    assert.equal(document.querySelector<HTMLElement>('#presenter-next-panel')!.dataset.kind, 'section');
+    assert.match(document.querySelector('#presenter-next-badge')!.textContent || '', /New section · Guide/);
+    assert.equal(document.querySelector('#presenter-next-detail')!.textContent, 'The guide begins');
+    assert.equal(document.querySelector('#presenter-transition')!.textContent, 'On to the guide');
+    assert.equal(document.querySelector<HTMLElement>('#presenter-timer')!.dataset.state, 'idle');
+    channels[0].onmessage!({ data: { type: 'state', state: { ...state, id: 'next', index: 1, title: 'Next', section: 'Guide', steps: 2, nextId: 'next', nextStep: 1, nextDetail: 'First point' }, path: prefix } });
+    assert.match(document.querySelector('#presenter-section')!.textContent || '', /Guide · slide 1 of 1 · last section/);
+    assert.match(document.querySelector('#presenter-next-badge')!.textContent || '', /Step 1 of 2/);
+    assert.equal(document.querySelector<HTMLElement>('#presenter-timer')!.dataset.state, 'running');
+    document.dispatchEvent(new window.KeyboardEvent('keydown', { key: '1', bubbles: true }));
+    assert.deepEqual(channels[0].sent.at(-1), { type: 'command', command: { type: 'goto', index: 1 } });
     document.querySelector<HTMLButtonElement>('#presenter-show-map')!.click();
     assert.equal(document.querySelector<HTMLElement>('#presenter-map-view')!.hidden, false);
     document.querySelector<HTMLButtonElement>('#presenter-map button[data-index="1"]')!.click();

@@ -21,6 +21,9 @@ test('validates state, note structure, and scene/step bounds', () => {
   assert.equal(isPresenterState({ ...state, scenes: state.scenes.slice(0, 2) }), false);
   assert.equal(isPresenterState({ ...state, scenes: [state.scenes[0], state.scenes[0], state.scenes[2]] }), false);
   assert.equal(isPresenterState(null), false);
+  assert.equal(isPresenterState({ ...state, nextDetail: 'The next bullet', scenes: state.scenes.map((scene) => ({ ...scene, steps: 2 })) }), true);
+  assert.equal(isPresenterState({ ...state, nextDetail: 42 }), false);
+  assert.equal(isPresenterState({ ...state, scenes: state.scenes.map((scene) => ({ ...scene, steps: -1 })) }), false);
 });
 test('rejects malformed or out-of-range commands', () => {
   assert.equal(isPresenterCommand({ type: 'next' }, state), true);

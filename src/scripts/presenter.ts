@@ -84,9 +84,9 @@ export function installPresenterTools({ getState, subscribe, navigate }: {
   };
   const sendState = () => {
     const state = getState(); if (!isPresenterState(state)) { status.textContent = 'Presenter state is invalid.'; return; }
-    const { id, index, count, title, summary, section, step, steps, nextTitle, nextId, nextStep, scenes, notes } = state;
-    const publicState = { id, index, count, title, summary, section, step, steps, nextTitle, nextId, nextStep,
-      scenes: scenes.map(({ id, index, title, section }) => ({ id, index, title, section })),
+    const { id, index, count, title, summary, section, step, steps, nextTitle, nextId, nextStep, nextDetail, scenes, notes } = state;
+    const publicState = { id, index, count, title, summary, section, step, steps, nextTitle, nextId, nextStep, nextDetail,
+      scenes: scenes.map(({ id, index, title, section, steps }) => ({ id, index, title, section, steps })),
       notes: { talkingPoints: [...notes.talkingPoints], technicalDetails: [...notes.technicalDetails], transition: notes.transition } };
     try { channel?.postMessage({ type: 'state', state: publicState, path: location.pathname }); } catch { stop('Presenter connection was lost.'); }
   };

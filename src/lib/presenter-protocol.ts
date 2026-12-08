@@ -3,7 +3,9 @@ export type PresenterState = {
   step: number; steps: number;
   notes: { talkingPoints: string[]; technicalDetails: string[]; transition: string };
   nextTitle: string; nextId: string; nextStep: number;
-  scenes: { id: string; index: number; title: string; section: string }[];
+  /** Text of the next reveal, or the next scene's summary when the next position is a new scene. */
+  nextDetail?: string;
+  scenes: { id: string; index: number; title: string; section: string; steps?: number }[];
 };
 
 export type PresenterCommand = { type: 'next' | 'previous' | 'home' | 'goto'; index?: number; step?: number };
@@ -23,12 +25,14 @@ export function isPresenterState(value: unknown): value is PresenterState {
     integer(value.step) && integer(value.steps) && value.step <= value.steps &&
     text(value.title) && text(value.summary) && text(value.section) && text(value.nextTitle) &&
     text(value.nextId) && value.nextId.length <= 512 && integer(value.nextStep) && value.nextStep <= 10000 &&
+    (value.nextDetail === undefined || text(value.nextDetail)) &&
     strings(value.notes.talkingPoints) && strings(value.notes.technicalDetails) && text(value.notes.transition) &&
     Array.isArray(value.scenes) && value.scenes.length === value.count && value.scenes.length <= 10000)) return false;
   const ids = new Set<string>();
   for (const [index, scene] of value.scenes.entries()) {
     if (!record(scene) || !text(scene.id) || !scene.id || scene.id.length > 512 || ids.has(scene.id) ||
-      scene.index !== index || !text(scene.title) || !text(scene.section)) return false;
+      scene.index !== index || !text(scene.title) || !text(scene.section) ||
+      (scene.steps !== undefined && !(integer(scene.steps) && scene.steps <= 10000))) return false;
     ids.add(scene.id);
   }
   return value.scenes[value.index].id === value.id &&

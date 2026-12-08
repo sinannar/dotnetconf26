@@ -25,6 +25,14 @@ of items. Shortcuts include `M` (or `G`) for map,
 requests fullscreen, and `?` opens help. Fullscreen requires user action and
 may be unavailable.
 
+The presenter window (`P`) shows the current scene and what comes next,
+labelled as the next step, a new slide or a new section, with the upcoming
+reveal outlined and its text shown. A section progress bar projects how far the
+current pace reaches by the target length (47 minutes by default). The timer
+starts on the first move and can be paused. Notes text size is adjustable, and
+number keys `1`–`9` jump to sections. The window needs a browser that allows
+pop-ups; embedded preview browsers may block it.
+
 In the map, hide individual scenes or entire sections and use **Show hidden
 items** or **Restore all** to bring them back. This preference is stored in
 the current browser when available; it only changes the map, not the

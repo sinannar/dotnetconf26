@@ -50,9 +50,12 @@ if (scenes.length && controls && dialog && previous && next && sceneLabel && cou
       step: position.step, steps: revealCounts[position.index], notes,
       nextId: hasNext ? scenes[following.index].dataset.scene || 'home' : '',
       nextStep: hasNext ? following.step : 0,
+      nextDetail: !hasNext ? '' : following.index === position.index
+        ? (revealElements[position.index][position.step]?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 600)
+        : scenes[following.index].dataset.summary || '',
       scenes: scenes.map((item, index) => ({
         id: item.dataset.scene || `scene-${index}`, index,
-        title: sceneName(item), section: item.dataset.section || '',
+        title: sceneName(item), section: item.dataset.section || '', steps: revealCounts[index],
       })),
       nextTitle: position.step < revealCounts[position.index]
         ? `Reveal ${position.step + 1}`
