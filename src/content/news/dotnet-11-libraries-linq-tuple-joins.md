@@ -1,5 +1,5 @@
 ---
-title: Join and GroupJoin without a result selector
+title: '`Join` and `GroupJoin` without a result selector'
 summary: New tuple-returning Join and GroupJoin overloads drop the result selector and accept an optional equality comparer.
 category: LINQ
 published: 2026-12-06

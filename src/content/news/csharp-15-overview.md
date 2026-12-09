@@ -1,5 +1,5 @@
 ---
-title: C# 15 is the default for net11.0
+title: 'C# 15 is the default for `net11.0`'
 summary: C# 15 is the default language version for net11.0 projects in the .NET 11 SDK, and only the memory safety preview needs a preview language version.
 category: Language
 published: 2026-12-06

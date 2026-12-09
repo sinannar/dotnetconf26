@@ -1,5 +1,5 @@
 ---
-title: Pass environment variables with dotnet run
+title: 'Pass environment variables with `dotnet run`'
 summary: dotnet run -e KEY=VALUE sets environment variables for the launched app without exporting shell state or editing launch profiles.
 category: Dev loop
 published: 2026-12-06

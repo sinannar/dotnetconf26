@@ -1,5 +1,5 @@
 ---
-title: Move StringBuilder content without copying
+title: 'Move `StringBuilder` content without copying'
 summary: StringBuilder.MoveChunks transfers all content to a new StringBuilder and leaves the source empty.
 category: Text
 published: 2026-12-06

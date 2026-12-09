@@ -1,5 +1,5 @@
 ---
-title: Rules for the closed modifier
+title: 'Rules for the `closed` modifier'
 summary: closed is a contextual keyword, implies abstract, cannot combine with sealed or static, and does not apply transitively.
 category: Closed hierarchies
 published: 2026-12-06

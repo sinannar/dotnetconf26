@@ -1,5 +1,5 @@
 ---
-title: Manage processes by handle with SafeProcessHandle
+title: 'Manage processes by handle with `SafeProcessHandle`'
 summary: SafeProcessHandle can start, identify, kill, signal and wait for a process without going through Process.
 category: Process
 published: 2026-12-06

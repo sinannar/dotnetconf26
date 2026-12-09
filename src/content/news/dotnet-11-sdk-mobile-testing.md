@@ -1,5 +1,5 @@
 ---
-title: Test mobile apps with dotnet test
+title: 'Test mobile apps with `dotnet test`'
 summary: Microsoft Testing Platform supports test projects that target Android, iOS, macOS and Mac Catalyst, with templates and device selection.
 category: Testing
 published: 2026-12-06

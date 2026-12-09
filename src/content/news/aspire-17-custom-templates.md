@@ -1,5 +1,5 @@
 ---
-title: Bring team templates into aspire new
+title: 'Bring team templates into `aspire new`'
 summary: Test templates directly from a Git repository, pin a branch, or register a persistent team template source.
 category: CLI
 published: 2026-12-06

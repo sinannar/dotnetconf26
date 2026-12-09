@@ -1,5 +1,5 @@
 ---
-title: dotnet reference works from the current directory
+title: '`dotnet reference` works from the current directory'
 summary: dotnet reference add and remove no longer need --project, and the command now manages references in file-based apps.
 category: CLI
 published: 2026-12-06

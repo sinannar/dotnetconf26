@@ -3,6 +3,7 @@ import { siteConfig } from '../../site.config';
 import { withBase } from '../lib/urls';
 import '../styles/global.css';
 const { title = siteConfig.title, description = siteConfig.description } = Astro.props;
+import { plainText } from '../lib/inline';
 ---
 <!doctype html>
 <html lang="en">
@@ -10,7 +11,7 @@ const { title = siteConfig.title, description = siteConfig.description } = Astro
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
-    <title>{title} · {siteConfig.title}</title>
+    <title>{plainText(title)} · {siteConfig.title}</title>
     <link rel="icon" type="image/png" href={withBase('/brands/dotnet-logo.png')} />
   </head>
   <body>

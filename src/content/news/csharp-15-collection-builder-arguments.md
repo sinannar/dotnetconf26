@@ -1,5 +1,5 @@
 ---
-title: Builder arguments for CollectionBuilder types
+title: 'Builder arguments for `CollectionBuilder` types'
 summary: With arguments are passed to the Create method of a CollectionBuilder type, ahead of the ReadOnlySpan<T> parameter.
 category: Collections
 published: 2026-12-06

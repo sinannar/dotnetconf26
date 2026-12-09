@@ -1,5 +1,5 @@
 ---
-title: A sturdier dotnet watch loop
+title: 'A sturdier `dotnet watch` loop'
 summary: dotnet watch integrates with Aspire, recovers from crashes, improves Windows desktop Ctrl+C and selects mobile devices.
 category: Dev loop
 published: 2026-12-06

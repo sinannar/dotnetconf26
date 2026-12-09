@@ -668,6 +668,17 @@ kbd {
 .scene-reveals strong { color: #ffffff; }
 .scene-reveals .inline-link { color: #92dcff; text-underline-offset: .2em; }
 .theme-aspire .scene-reveals .inline-code { border-color: #39d0c33d; color: #d4fbf6; }
+/* Code in titles: monospace in the chapter accent, without a box, so large headings stay clean. */
+.scene h2 .inline-code, .card-title .inline-code {
+  color: var(--chapter-accent, #8ed8ff);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: .74em;
+  font-weight: 600;
+  letter-spacing: -.05em;
+  word-spacing: -.3em;
+}
+.card-title .inline-code { font-size: .9em; letter-spacing: -.03em; word-spacing: -.15em; }
+.section-aspire .card-title .inline-code { color: #8ce8e0; }
 .text-link { color: #92dcff; text-underline-offset: .25em; }
 /* The update link sits in the same bottom-right spot on every content slide, aligned to the content edge. */
 .scene-content > .scene-footer-link { justify-self: end; margin-top: 1rem; }

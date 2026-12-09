@@ -1,5 +1,5 @@
 ---
-title: LINQ adds FullJoin alongside LeftJoin and RightJoin
+title: 'LINQ adds `FullJoin` alongside `LeftJoin` and `RightJoin`'
 summary: LINQ gains a new FullJoin, and the three outer-join operators return tuples that work with deconstruction and pattern matching.
 category: LINQ
 published: 2026-12-06

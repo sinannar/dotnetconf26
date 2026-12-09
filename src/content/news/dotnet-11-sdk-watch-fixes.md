@@ -1,5 +1,5 @@
 ---
-title: dotnet watch fixes long-standing issues
+title: '`dotnet watch` fixes long-standing issues'
 summary: Browser refresh for static SSR pages, a stuck prompt, spurious WebSocket errors and an iOS Hot Reload deadlock are fixed.
 category: Dev loop
 published: 2026-12-06

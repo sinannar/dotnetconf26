@@ -1,5 +1,5 @@
 ---
-title: Pass arguments with with(...) in collection expressions
+title: 'Pass arguments with `with(...)` in collection expressions'
 summary: A with(...) first element passes capacity, comparers or other arguments to the underlying collection’s constructor or factory method.
 category: Collections
 published: 2026-12-06

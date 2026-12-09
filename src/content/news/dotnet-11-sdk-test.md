@@ -1,5 +1,5 @@
 ---
-title: 'dotnet test: build and runner controls'
+title: '`dotnet test`: build and runner controls'
 summary: Microsoft Testing Platform mode adds dependency skipping, runner selection, current-runtime targeting and exclude patterns.
 category: Testing
 published: 2026-12-06

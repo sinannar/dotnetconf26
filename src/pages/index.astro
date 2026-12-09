@@ -5,6 +5,7 @@ import { selectDeck, type DeckReference } from '../lib/deck';
 import AttributedImage from '../components/AttributedImage.astro';
 import CodeBlock from '../components/CodeBlock.astro';
 import InlineText from '../components/InlineText.astro';
+import { plainText } from '../lib/inline';
 import { brandLogo, sectionBrand } from '../lib/section-theme';
 import { withBase } from '../lib/urls';
 import '../styles/global.css';
@@ -195,7 +196,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
               <div class="overview-grid section-grid">
                 {sections.map((section, index) => {
                   const firstScene = section.scenes[0];
-                  const summaries = section.scenes.slice(0, 2).map((scene) => scene.title);
+                  const summaries = section.scenes.slice(0, 2).map((scene) => plainText(scene.title));
                   return (
                     <button
                       class:list={[
@@ -256,10 +257,10 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                     ]}
                     type="button"
                     data-jump-scene={scene.id}
-                    aria-label={`Jump to featured ${scene.source.toLowerCase()}: ${scene.title}`}
+                    aria-label={`Jump to featured ${scene.source.toLowerCase()}: ${plainText(scene.title)}`}
                   >
                     <span class="highlight-topline"><span>{scene.source}</span><span>{String(index + 1).padStart(2, '0')}</span></span>
-                    <span class="card-title">{scene.title}</span>
+                    <span class="card-title"><InlineText text={scene.title} /></span>
                     <span class="card-description">{scene.summary}</span>
                     <span class="highlight-footer"><span>{scene.category}</span><span class="card-arrow" aria-hidden="true">↗</span></span>
                   </button>
@@ -291,7 +292,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
               data-summary={scene.summary}
               data-featured={String(scene.featured)}
               data-notes={JSON.stringify(notesFor(scene.notes))}
-              aria-label={scene.title}
+              aria-label={plainText(scene.title)}
             >
               <div class="scene-inner">
                 <div class="scene-copy">
@@ -306,7 +307,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                     )}
                     <span>{scene.type} <span aria-hidden="true">·</span> {scene.category}{scene.meta && ` · ${scene.meta}`}</span>
                   </p>
-                  <h2>{scene.title}</h2>
+                  <h2><InlineText text={scene.title} /></h2>
                   <p class="scene-summary">{scene.summary}</p>
                   {scene.reveals.length > 0 && (
                     <ul class="scene-reveals" aria-label="Key points">
@@ -341,7 +342,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                 {hasEvidence(scene) && (
                 <div class:list={['scene-material', scene.image && scene.visual.blocks.length > 0 && 'scene-material-has-code']}>
                   {scene.image && scene.visual.blocks.length > 0 && scene.visual.actions.length > 0 ? (
-                    <div class="scene-story" aria-label={`Story for ${scene.title}`}>
+                    <div class="scene-story" aria-label={`Story for ${plainText(scene.title)}`}>
                       <div class="scene-story-stage scene-story-image" data-story-stage="3" data-reveal>
                         <AttributedImage image={scene.image} />
                       </div>
@@ -349,7 +350,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                   ) : scene.image ? (
                     <AttributedImage image={scene.image} />
                   ) : (
-                    <div class:list={['scene-evidence', scene.image && 'scene-evidence-compact']} tabindex="0" aria-label={`Evidence for ${scene.title}`}>
+                    <div class:list={['scene-evidence', scene.image && 'scene-evidence-compact']} tabindex="0" aria-label={`Evidence for ${plainText(scene.title)}`}>
                       <p class="scene-evidence-label">{scene.visual.blocks.length ? 'Code and commands' : 'Key source points'}</p>
                       {scene.visual.blocks.length > 0 && (
                         <div class="scene-code-list">

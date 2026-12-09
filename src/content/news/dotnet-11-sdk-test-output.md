@@ -1,5 +1,5 @@
 ---
-title: 'dotnet test: clearer live output and cancellation'
+title: '`dotnet test`: clearer live output and cancellation'
 summary: Per-assembly counts, live in-flight tests, protocol 1.1.0 output forwarding and two-stage Ctrl+C.
 category: Testing
 published: 2026-12-06

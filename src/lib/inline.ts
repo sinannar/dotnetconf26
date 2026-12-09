@@ -20,3 +20,9 @@ export function inlineParts(text: string): InlinePart[] {
   if (last < text.length) parts.push({ type: 'text', value: text.slice(last) });
   return parts;
 }
+
+/** Plain text of inline-formatted copy, for page titles, labels and other places that cannot show formatting. */
+export function plainText(text: string): string {
+  const flatten = (parts: InlinePart[]): string => parts.map((part) => part.type === 'bold' ? flatten(part.parts) : part.value).join('');
+  return flatten(inlineParts(text));
+}

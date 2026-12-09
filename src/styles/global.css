@@ -36,6 +36,8 @@ h2 { line-height: 1.1; }
 .article h2 { margin-top: 2.5rem; }
 .article pre { overflow-x: auto; margin: 1.25rem 0; padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: .75rem; font-size: .9rem; line-height: 1.55; }
 .article :not(pre) > code { padding: .1em .35em; border: 1px solid var(--line); border-radius: .3rem; background: var(--panel); font-size: .9em; }
+/* Code in headings reads as part of the title rather than a boxed snippet. */
+.article h1 .inline-code, .card h3 .inline-code { padding: 0; border: 0; background: none; color: var(--accent); font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: .78em; letter-spacing: -.04em; word-spacing: -.25em; }
 .attributed-image { min-width: 0; max-width: 100%; margin: 1.5rem 0; }
 .attributed-image img { display: block; width: 100%; height: auto; border-radius: 1rem; }
 .attributed-image figcaption { margin-top: .5rem; color: #d7dbea; font-size: .85rem; line-height: 1.5; overflow-wrap: anywhere; }
