@@ -1,6 +1,6 @@
 ---
 title: 'Wrap in-memory data as a `Stream`'
-summary: Four new Stream types expose existing memory, sequences and strings to Stream-based APIs without copying into a MemoryStream first.
+summary: 'Four new `Stream` types expose existing memory, sequences and strings to `Stream`-based APIs without copying into a `MemoryStream` first.'
 category: Streams
 published: 2026-12-06
 draft: false

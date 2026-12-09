@@ -1,6 +1,6 @@
 ---
 title: 'A NativeAOT `dotnet` CLI starts almost instantly'
-summary: The NativeAOT-compiled dotnet host is on by default, serves common commands natively and falls back to the managed CLI otherwise.
+summary: 'The NativeAOT-compiled `dotnet` host is on by default, serves common commands natively and falls back to the managed CLI otherwise.'
 category: CLI
 published: 2026-12-06
 draft: false

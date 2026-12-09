@@ -1,6 +1,6 @@
 ---
 title: Publish team integrations into discovery
-summary: Aspire 17 can discover team hosting integrations from custom NuGet feeds configured in aspire.config.json.
+summary: 'Aspire 17 can discover team hosting integrations from custom NuGet feeds configured in `aspire.config.json`.'
 category: CLI
 published: 2026-12-06
 draft: false

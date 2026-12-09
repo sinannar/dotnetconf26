@@ -1,6 +1,6 @@
 ---
 title: Smaller CLI improvements, part one
-summary: dotnet format, test, tool, nuget and publish each lose a rough edge.
+summary: '`dotnet format`, `test`, `tool`, `nuget` and `publish` each lose a rough edge.'
 category: CLI
 published: 2026-12-06
 draft: false

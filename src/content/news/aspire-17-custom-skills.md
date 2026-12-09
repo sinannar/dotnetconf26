@@ -1,6 +1,6 @@
 ---
 title: Apply your team's agent skills from Aspire
-summary: Aspire 17 lets teams configure plugin marketplaces through skillSources and apply them with aspire agent init.
+summary: 'Aspire 17 lets teams configure plugin marketplaces through `skillSources` and apply them with `aspire agent init`.'
 category: CLI
 published: 2026-12-06
 draft: false

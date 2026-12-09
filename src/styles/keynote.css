@@ -135,7 +135,19 @@ body.keynote { scrollbar-width: none; }
 .brand-badge { width: 3rem; height: 3rem; border-radius: .72rem; filter: drop-shadow(0 0 1rem #1699ff66); }
 .brand-join { color: #aaa8b8; font-size: 1.1rem; }
 .brand-chip { width: 1.65rem; height: 1.65rem; border-radius: .35rem; }
-.scene-brand-kicker { display: flex; align-items: center; gap: .65rem; }
+.scene-brand-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+/* Section name leads the kicker so moving into a new section is visible on the slide itself. */
+.scene-section-name { color: #fff; }
+.scene-section-name.is-section-start {
+  padding: .2rem .65rem;
+  border: 1px solid color-mix(in srgb, var(--chapter-accent, #8ed8ff) 60%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--chapter-accent, #8ed8ff) 16%, transparent);
+}
+.scene-kicker-rest { margin-left: -.25rem; }
+.scene-section-name.is-section-start + .scene-kicker-rest { margin-left: 0; }
+.scene-section-place { color: #a9b3c8; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+.scene-section-place::before { margin-right: .65rem; content: "·"; }
 
 .scene {
   position: relative;
@@ -693,6 +705,8 @@ kbd {
 .scene-reveals li { line-height: 1.5; overflow-wrap: anywhere; }
 /* Unrevealed points keep their space so the layout and the update link do not shift between steps. */
 .js .scene-reveals li[data-reveal][hidden] { display: list-item !important; visibility: hidden; }
+.scene-summary .inline-code,
+.card-description .inline-code,
 .scene-reveals .inline-code {
   padding: .08em .38em;
   border: 1px solid #55c9ff3d;
@@ -705,7 +719,7 @@ kbd {
 }
 .scene-reveals strong { color: #ffffff; }
 .scene-reveals .inline-link { color: #92dcff; text-underline-offset: .2em; }
-.theme-aspire .scene-reveals .inline-code { border-color: #39d0c33d; color: #d4fbf6; }
+.theme-aspire .scene-summary .inline-code, .theme-aspire .scene-reveals .inline-code { border-color: #39d0c33d; color: #d4fbf6; }
 /* Code in titles: monospace in the chapter accent, without a box, so large headings stay clean. */
 .scene h2 .inline-code, .card-title .inline-code {
   color: #c4b5ff;

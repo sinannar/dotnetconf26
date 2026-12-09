@@ -1,6 +1,6 @@
 ---
-title: Start suspended and look up processes
-summary: StartSuspended leaves time for setup before Resume, and TryGetProcessById, Open and TryOpen find existing processes.
+title: Suspended starts and process lookup
+summary: '`StartSuspended` leaves time for setup before `Resume`, and `TryGetProcessById`, `Open` and `TryOpen` find existing processes.'
 category: Process
 published: 2026-12-06
 draft: false

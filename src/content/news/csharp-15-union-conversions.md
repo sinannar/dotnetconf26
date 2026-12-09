@@ -1,6 +1,6 @@
 ---
 title: Union conversions
-summary: An implicit conversion exists from each case type to the union type, and the original value is available through Value.
+summary: 'An implicit conversion exists from each case type to the union type, and the original value is available through `Value`.'
 category: Unions
 published: 2026-12-06
 draft: false

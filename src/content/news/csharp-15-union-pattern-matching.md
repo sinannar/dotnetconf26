@@ -1,6 +1,6 @@
 ---
 title: Pattern matching tests a union’s contents
-summary: Type and declaration patterns on a union test its Value, so a Dog pattern checks whether Value is a Dog.
+summary: 'Type and declaration patterns on a union test its `Value`, so a `Dog` pattern checks whether `Value` is a `Dog`.'
 category: Unions
 published: 2026-12-06
 draft: false

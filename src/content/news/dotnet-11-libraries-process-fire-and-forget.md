@@ -1,6 +1,6 @@
 ---
 title: Start processes you don’t wait for
-summary: StartAndForget, StartDetached and KillOnParentExit control whether a child outlives its parent.
+summary: '`StartAndForget`, `StartDetached` and `KillOnParentExit` control whether a child outlives its parent.'
 category: Process
 published: 2026-12-06
 draft: false

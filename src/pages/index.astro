@@ -98,6 +98,9 @@ const sections = [...new Set(contentScenes.map((scene) => scene.section))]
     scenes: contentScenes.filter((scene) => scene.section === name),
   }));
 const highlights = contentScenes.filter((scene) => scene.featured);
+// Where each content scene sits in its section, for the slide kicker.
+const sectionPlace = new Map(sections.flatMap((section) =>
+  section.scenes.map((scene, index) => [scene.id, { index: index + 1, count: section.scenes.length }] as const)));
 const emptyNotes = { talkingPoints: [], technicalDetails: [], transition: '' };
 const matrixGlyphs = '01.<>AZURE.NET/\\';
 const matrixColumns = Array.from({ length: 26 }, (_, column) =>
@@ -261,7 +264,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                   >
                     <span class="highlight-topline"><span>{scene.source}</span><span>{String(index + 1).padStart(2, '0')}</span></span>
                     <span class="card-title"><InlineText text={scene.title} /></span>
-                    <span class="card-description">{scene.summary}</span>
+                    <span class="card-description"><InlineText text={scene.summary} /></span>
                     <span class="highlight-footer"><span>{scene.category}</span><span class="card-arrow" aria-hidden="true">↗</span></span>
                   </button>
                 ))}
@@ -289,7 +292,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
               data-scene={scene.id}
               data-section={scene.section}
               data-kind={scene.kind}
-              data-summary={scene.summary}
+              data-summary={plainText(scene.summary)}
               data-featured={String(scene.featured)}
               data-notes={JSON.stringify(notesFor(scene.notes))}
               aria-label={plainText(scene.title)}
@@ -305,10 +308,16 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                         aria-hidden="true"
                       />
                     )}
-                    <span>{scene.type} <span aria-hidden="true">·</span> {scene.category}{scene.meta && ` · ${scene.meta}`}</span>
+                    <span class:list={['scene-section-name', sectionPlace.get(scene.id)?.index === 1 && 'is-section-start']}>{scene.section}</span>
+                    <span class="scene-kicker-rest"><span aria-hidden="true">·</span> {scene.category}{scene.meta && ` · ${scene.meta}`}</span>
+                    {sectionPlace.get(scene.id) && (
+                      <span class="scene-section-place" aria-label={`Slide ${sectionPlace.get(scene.id)!.index} of ${sectionPlace.get(scene.id)!.count} in ${scene.section}`}>
+                        {sectionPlace.get(scene.id)!.index} / {sectionPlace.get(scene.id)!.count}
+                      </span>
+                    )}
                   </p>
                   <h2><InlineText text={scene.title} /></h2>
-                  <p class="scene-summary">{scene.summary}</p>
+                  <p class="scene-summary"><InlineText text={scene.summary} /></p>
                   {scene.reveals.length > 0 && (
                     <ul class="scene-reveals" aria-label="Key points">
                       {scene.reveals.map((reveal) => <li data-reveal><InlineText text={reveal} /></li>)}

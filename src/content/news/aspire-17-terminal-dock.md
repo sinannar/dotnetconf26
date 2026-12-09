@@ -1,6 +1,6 @@
 ---
 title: Launch a terminal from a resource action
-summary: Add WithRepl to Redis and open a ready-to-use redis-cli session from the resource menu.
+summary: 'Add `WithRepl` to Redis and open a ready-to-use `redis-cli` session from the resource menu.'
 category: Dashboard
 published: 2026-12-06
 draft: false

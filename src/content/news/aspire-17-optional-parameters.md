@@ -1,6 +1,6 @@
 ---
 title: Let a parameter be optional
-summary: AsOptional keeps Aspire from prompting or failing when a parameter is unset and resolves it to null.
+summary: '`AsOptional` keeps Aspire from prompting or failing when a parameter is unset and resolves it to `null`.'
 category: AppHost
 published: 2026-12-06
 draft: false

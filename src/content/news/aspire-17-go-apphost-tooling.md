@@ -1,6 +1,6 @@
 ---
 title: First-class tooling for Go AppHosts
-summary: Delve debugging, aspire doctor checks, SDK export, API search, certificate trust and aspire.dev samples.
+summary: 'Delve debugging, `aspire doctor` checks, SDK export, API search, certificate trust and aspire.dev samples.'
 category: Polyglot
 published: 2026-12-06
 draft: false

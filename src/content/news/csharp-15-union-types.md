@@ -1,6 +1,6 @@
 ---
 title: Union types represent one of several cases
-summary: The union keyword declares a type whose value is one of several case types, with implicit conversions and exhaustive switch expressions.
+summary: 'The `union` keyword declares a type whose value is one of several case types, with implicit conversions and exhaustive switch expressions.'
 category: Unions
 published: 2026-12-06
 draft: false

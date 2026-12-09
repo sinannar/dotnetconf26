@@ -1,6 +1,6 @@
 ---
 title: Model API Management as a deploy resource
-summary: APIM provisions only during aspire deploy, along with the APIs, backends, policies, and compute environment declared beneath it.
+summary: 'APIM provisions only during `aspire deploy`, along with the APIs, backends, policies, and compute environment declared beneath it.'
 category: Integrations
 published: 2026-12-06
 draft: false

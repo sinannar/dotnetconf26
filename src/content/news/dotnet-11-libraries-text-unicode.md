@@ -1,6 +1,6 @@
 ---
 title: Text, Unicode and serialization updates
-summary: Rune-based string APIs, culture-aware Char comparison, Base64 additions and closed-hierarchy serialization round out the text and data-handling updates.
+summary: '`Rune`-based string APIs, culture-aware `Char` comparison, Base64 additions and closed-hierarchy serialization round out the text and data-handling updates.'
 category: Text
 published: 2026-12-06
 draft: false

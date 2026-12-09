@@ -1,6 +1,6 @@
 ---
-title: OpenTelemetry replaces Application Insights in the CLI
-summary: dotnet CLI telemetry moves to OpenTelemetry with the same opt-out, to make the CLI NativeAOT-friendly.
+title: '`OpenTelemetry` replaces `Application Insights` in the CLI'
+summary: '`dotnet` CLI telemetry moves to `OpenTelemetry` with the same opt-out, to make the CLI NativeAOT-friendly.'
 category: CLI
 published: 2026-12-06
 draft: false

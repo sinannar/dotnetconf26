@@ -1,6 +1,6 @@
 ---
 title: Create solution filters from the CLI
-summary: dotnet sln can create and edit .slnf solution filters so large repositories can load or build a subset of projects.
+summary: '`dotnet sln` can create and edit `.slnf` solution filters so large repositories can load or build a subset of projects.'
 category: Solutions
 published: 2026-12-06
 draft: false

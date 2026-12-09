@@ -1,6 +1,6 @@
 ---
 title: More direct numeric and hardware paths
-summary: Faster casts and multiplies, new SVE2 and AVX-VNNI-512 intrinsics, saturating conversions and SVE Vector<T> passing.
+summary: 'Faster casts and multiplies, new SVE2 and AVX-VNNI-512 intrinsics, saturating conversions and SVE `Vector<T>` passing.'
 category: Runtime
 published: 2026-12-06
 draft: false

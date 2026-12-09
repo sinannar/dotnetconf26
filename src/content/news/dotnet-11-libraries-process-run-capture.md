@@ -1,6 +1,6 @@
 ---
 title: Run a process and capture its output in one call
-summary: New one-shot Process APIs launch a child process and return its exit status and output without manual setup.
+summary: 'New one-shot `Process` APIs launch a child process and return its exit status and output without manual setup.'
 category: Process
 published: 2026-12-06
 draft: false

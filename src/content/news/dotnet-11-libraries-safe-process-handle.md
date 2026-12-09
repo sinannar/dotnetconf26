@@ -1,6 +1,6 @@
 ---
 title: 'Manage processes by handle with `SafeProcessHandle`'
-summary: SafeProcessHandle can start, identify, kill, signal and wait for a process without going through Process.
+summary: '`SafeProcessHandle` can start, identify, kill, signal and wait for a process without going through `Process`.'
 category: Process
 published: 2026-12-06
 draft: false
@@ -26,7 +26,7 @@ speakerNotes:
     - The handle becomes enough to start, identify, signal, terminate and wait for a process.
   technicalDetails:
     - Signal takes a PosixSignal value.
-  transition: 'Next: Start suspended and look up processes.'
+  transition: 'Next: Suspended starts and process lookup.'
 ---
 
 ## SafeProcessHandle lifecycle methods

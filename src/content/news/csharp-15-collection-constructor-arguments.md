@@ -1,6 +1,6 @@
 ---
 title: Constructor arguments in practice
-summary: With arguments reach List<T>, HashSet<T>, IList<T> and a custom collection type that has its own constructor.
+summary: '`with` arguments reach `List<T>`, `HashSet<T>`, `IList<T>` and a custom collection type that has its own constructor.'
 category: Collections
 published: 2026-12-06
 draft: false

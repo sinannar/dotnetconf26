@@ -1,6 +1,6 @@
 ---
 title: 'Builder arguments for `CollectionBuilder` types'
-summary: With arguments are passed to the Create method of a CollectionBuilder type, ahead of the ReadOnlySpan<T> parameter.
+summary: '`with` arguments are passed to the `Create` method of a `CollectionBuilder` type, ahead of the `ReadOnlySpan<T>` parameter.'
 category: Collections
 published: 2026-12-06
 draft: false

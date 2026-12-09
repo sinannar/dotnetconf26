@@ -39,7 +39,7 @@ h1, .card h3 { width: fit-content; background: linear-gradient(112deg, #fff 8%, 
 .article p, .article li { color: #d7dbea; font-size: 1.08rem; }
 .article h2 { margin-top: 2.5rem; }
 .article pre { overflow-x: auto; margin: 1.25rem 0; padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: .75rem; font-size: .9rem; line-height: 1.55; }
-.article :not(pre) > code { padding: .1em .35em; border: 1px solid var(--line); border-radius: .3rem; background: var(--panel); font-size: .9em; }
+.article :not(pre) > code, .card p .inline-code { padding: .1em .35em; border: 1px solid var(--line); border-radius: .3rem; background: var(--panel); font-size: .9em; }
 /* Code in headings reads as part of the title rather than a boxed snippet. */
 .article h1 .inline-code, .card h3 .inline-code { padding: 0; border: 0; background: none; color: #c4b5ff; -webkit-text-fill-color: #c4b5ff; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: .82em; letter-spacing: -.015em; word-spacing: -.12em; }
 .attributed-image { min-width: 0; max-width: 100%; margin: 1.5rem 0; }

@@ -1,6 +1,6 @@
 ---
 title: Closed hierarchies make switches exhaustive
-summary: The closed modifier fixes a class’s direct descendants at compile time, so a switch that handles each one is exhaustive.
+summary: 'The `closed` modifier fixes a class’s direct descendants at compile time, so a switch that handles each one is exhaustive.'
 category: Closed hierarchies
 published: 2026-12-06
 draft: false

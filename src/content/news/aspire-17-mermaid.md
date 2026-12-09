@@ -1,6 +1,6 @@
 ---
 title: Export the resource graph as Mermaid
-summary: aspire describe can export the same resource graph as Mermaid for pull requests and design documents.
+summary: '`aspire describe` can export the same resource graph as Mermaid for pull requests and design documents.'
 category: Dashboard
 published: 2026-12-06
 draft: false

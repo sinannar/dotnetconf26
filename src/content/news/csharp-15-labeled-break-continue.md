@@ -1,6 +1,6 @@
 ---
 title: 'Labeled `break` and `continue`'
-summary: break and continue can name a label on an enclosing loop or switch, replacing flags and goto in nested loops.
+summary: '`break` and `continue` can name a label on an enclosing loop or switch, replacing flags and `goto` in nested loops.'
 category: Control flow
 published: 2026-12-06
 draft: false

@@ -1,6 +1,6 @@
 ---
 title: See the real async call chain
-summary: Live stack traces show what profilers, debuggers and new StackTrace() see during execution, using a three-method async sample.
+summary: 'Live stack traces show what profilers, debuggers and `new StackTrace()` see during execution, using a three-method async sample.'
 category: Runtime
 published: 2026-12-06
 draft: false

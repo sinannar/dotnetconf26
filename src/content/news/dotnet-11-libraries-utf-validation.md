@@ -1,6 +1,6 @@
 ---
 title: Find exactly where UTF input is invalid
-summary: New System.Text.Unicode methods validate UTF-16 and return the position of the first ill-formed sequence in UTF-8 or UTF-16.
+summary: 'New `System.Text.Unicode` methods validate UTF-16 and return the position of the first ill-formed sequence in UTF-8 or UTF-16.'
 category: Text
 published: 2026-12-06
 draft: false

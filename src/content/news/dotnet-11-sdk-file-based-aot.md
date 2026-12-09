@@ -1,6 +1,6 @@
 ---
 title: File-based apps reuse Native AOT build outputs
-summary: The Native AOT command-line path reuses build outputs for unchanged file-based apps, and dotnet format accepts them.
+summary: 'The Native AOT command-line path reuses build outputs for unchanged file-based apps, and `dotnet format` accepts them.'
 category: File-based apps
 published: 2026-12-06
 draft: false

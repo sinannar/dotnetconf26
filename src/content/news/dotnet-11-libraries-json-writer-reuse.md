@@ -1,6 +1,6 @@
 ---
 title: Reuse a JSON writer with new options
-summary: Reset accepts new JsonWriterOptions and a Stream or IBufferWriter so one writer can serve several documents.
+summary: '`Reset` accepts new `JsonWriterOptions` and a `Stream` or `IBufferWriter` so one writer can serve several documents.'
 category: JSON
 published: 2026-12-06
 draft: false

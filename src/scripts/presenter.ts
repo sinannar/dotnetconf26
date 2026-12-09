@@ -38,6 +38,12 @@ export function installPresenterTools({ getState, subscribe, navigate }: {
   panelHeader.append(panelHeading, closePanel);
   const notes = document.createElement('div'); panel.append(panelHeader, notes); document.body.append(panel);
   const status = document.createElement('p'); status.className = 'presenter-status'; status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite'); document.body.append(status);
+  // Status messages fade out on their own: confirmations quickly, problems after long enough to read.
+  let statusTimer: number | undefined;
+  const say = (message: string, problem = false) => {
+    clearTimeout(statusTimer); status.textContent = message;
+    if (message) statusTimer = window.setTimeout(() => { if (status.textContent === message) say(''); }, problem ? 8000 : 2500);
+  };
   const dialog = document.createElement('dialog'); dialog.className = 'presenter-dialog'; dialog.setAttribute('aria-label', 'Presenter details');
   const form = document.createElement('form');
   const title = document.createElement('h2'); title.textContent = 'Presenter details'; form.append(title);
@@ -66,24 +72,24 @@ export function installPresenterTools({ getState, subscribe, navigate }: {
   };
   renderDetails(readDetails());
   clear.addEventListener('click', () => {
-    try { localStorage.removeItem(storageKey); status.textContent = ''; }
-    catch { status.textContent = 'Presenter details could not be cleared from this browser.'; }
+    try { localStorage.removeItem(storageKey); say(''); }
+    catch { say('Presenter details could not be cleared from this browser.', true); }
     for (const key of ['name', 'role', 'organization'] as const) inputs[key].value = '';
     renderDetails(blankDetails());
   });
   form.addEventListener('submit', (event) => {
     event.preventDefault(); const details = { name: inputs.name.value.trim(), role: inputs.role.value.trim(), organization: inputs.organization.value.trim() };
-    try { localStorage.setItem(storageKey, JSON.stringify(details)); status.textContent = ''; } catch { status.textContent = 'Presenter details could not be saved on this browser.'; }
+    try { localStorage.setItem(storageKey, JSON.stringify(details)); say(''); } catch { say('Presenter details could not be saved on this browser.', true); }
     renderDetails(details); dialog.close();
   });
   let channel: BroadcastChannel | null = null; let popup: Window | null = null; let watch: number | undefined; let disposed = false;
   const stop = (message?: string) => {
     if (channel) { try { channel.postMessage({ type: 'closed' }); } catch { /* Channel may already be closed. */ } channel.close(); channel = null; }
     if (watch !== undefined) { clearInterval(watch); watch = undefined; }
-    popup = null; if (message) status.textContent = message;
+    popup = null; if (message) say(message, message !== 'Presenter window closed.');
   };
   const sendState = () => {
-    const state = getState(); if (!isPresenterState(state)) { status.textContent = 'Presenter state is invalid.'; return; }
+    const state = getState(); if (!isPresenterState(state)) { say('Presenter state is invalid.', true); return; }
     const { id, index, count, title, summary, section, step, steps, nextTitle, nextId, nextStep, nextDetail, scenes, notes } = state;
     const publicState = { id, index, count, title, summary, section, step, steps, nextTitle, nextId, nextStep, nextDetail,
       scenes: scenes.map(({ id, index, title, section, steps }) => ({ id, index, title, section, steps })),
@@ -99,11 +105,11 @@ export function installPresenterTools({ getState, subscribe, navigate }: {
       if (disposed) return;
       if (popup && !popup.closed) { popup.focus(); return; }
       stop();
-      if (typeof BroadcastChannel === 'undefined' || !globalThis.crypto?.getRandomValues) { status.textContent = 'Presenter window is unavailable in this browser. Use speaker notes instead.'; return; }
+      if (typeof BroadcastChannel === 'undefined' || !globalThis.crypto?.getRandomValues) { say('Presenter window is unavailable in this browser. Use speaker notes instead.', true); return; }
       const bytes = new Uint8Array(16);
-      try { crypto.getRandomValues(bytes); } catch { status.textContent = 'Presenter session could not be created. Use speaker notes instead.'; return; }
+      try { crypto.getRandomValues(bytes); } catch { say('Presenter session could not be created. Use speaker notes instead.', true); return; }
       const room = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
-      try { channel = new BroadcastChannel(`keynote-presenter-${room}`); } catch { status.textContent = 'Presenter connection is unavailable. Use speaker notes instead.'; return; }
+      try { channel = new BroadcastChannel(`keynote-presenter-${room}`); } catch { say('Presenter connection is unavailable. Use speaker notes instead.', true); return; }
       channel.onmessage = (event: MessageEvent<unknown>) => {
         const message = event.data;
         if (!message || typeof message !== 'object' || Array.isArray(message)) return;
@@ -115,7 +121,7 @@ export function installPresenterTools({ getState, subscribe, navigate }: {
       const url = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/presenter/`, location.origin); url.hash = room;
       try { popup = window.open(url.href, '_blank', 'popup,width=1200,height=800'); } catch { popup = null; }
       if (!popup) { stop('Presenter window was blocked. Allow popups or use speaker notes instead.'); return; }
-      status.textContent = 'Presenter window opened.';
+      say('Presenter window opened.');
       watch = window.setInterval(() => { if (popup?.closed) stop('Presenter window closed.'); }, 1000);
     },
     toggleNotes() { if (disposed) return; panel.hidden = !panel.hidden; if (!panel.hidden) update(); },

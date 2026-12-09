@@ -1,6 +1,6 @@
 ---
 title: Quoted values and metadata in file-based directives
-summary: Directives can carry quoted values with spaces and trailing Name=Value tokens that set MSBuild item metadata.
+summary: 'Directives can carry quoted values with spaces and trailing `Name=Value` tokens that set MSBuild item metadata.'
 category: File-based apps
 published: 2026-12-06
 draft: false

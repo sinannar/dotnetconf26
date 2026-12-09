@@ -10,7 +10,7 @@ import { plainText } from '../lib/inline';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="description" content={description} />
+    <meta name="description" content={plainText(description)} />
     <title>{plainText(title)} · {siteConfig.title}</title>
     <link rel="icon" type="image/png" href={withBase('/brands/dotnet-logo.png')} />
   </head>
