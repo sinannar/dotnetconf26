@@ -428,9 +428,30 @@ kbd {
 }
 /* Code panels get the wider column so long lines wrap less. */
 .scene-content:has(.scene-story) .scene-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Any code panel gets at least half the width; long code gets more. */
+.scene-content.scene-has-code .scene-inner {
+  max-width: 1760px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+}
 .scene-content.scene-code-heavy .scene-inner {
+  max-width: 1760px;
   grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
   gap: clamp(1.5rem, 3vw, 3.5rem);
+}
+/* Dashboard screenshots take about two thirds of the slide. */
+.scene-content.scene-has-image .scene-inner {
+  max-width: 1840px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(1.5rem, 2.5vw, 3rem);
+}
+.scene-content.scene-has-image .scene-material { align-self: start; }
+.scene-content.scene-has-image .attributed-image img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100vh - 12rem);
+  margin-inline: auto;
 }
 .scene-content {
   padding-block: clamp(1.5rem, 5vh, 3.5rem) clamp(1rem, 3vh, 2rem);

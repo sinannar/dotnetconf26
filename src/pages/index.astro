@@ -288,6 +288,8 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                 sectionBrand(scene.section) && `theme-${sectionBrand(scene.section)}`,
                 !hasEvidence(scene) && 'scene-solo',
                 codeHeavy(scene) && 'scene-code-heavy',
+                scene.image && !(scene.visual.blocks.length > 0 && scene.visual.actions.length > 0) && 'scene-has-image',
+                !scene.image && scene.visual.blocks.length > 0 && 'scene-has-code',
               ]}
               data-scene={scene.id}
               data-section={scene.section}
