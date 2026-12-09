@@ -244,7 +244,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
                 <h2 id="highlights-title">Worth a closer look.</h2>
                 <p class="scene-summary">A visual shortlist assembled from the content marked as featured.</p>
               </div>
-              <span class="overview-mark overview-mark-highlights" aria-hidden="true">✳</span>
+              <span class="overview-mark overview-mark-highlights" aria-hidden="true"><span class="glyph-asterisk"></span></span>
             </div>
             {highlights.length > 0 ? (
               <div class="overview-grid highlight-grid">
@@ -268,7 +268,7 @@ const notesFor = (notes?: { talkingPoints?: string[]; technicalDetails?: string[
               </div>
             ) : (
               <div class="overview-empty highlight-empty">
-                <span class="empty-star" aria-hidden="true">✳</span>
+                <span class="empty-star" aria-hidden="true"><span class="glyph-asterisk"></span></span>
                 <p>No published stories are featured yet.</p>
                 <span>Mark a published doc or news item as featured to surface it here.</span>
               </div>

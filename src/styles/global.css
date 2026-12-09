@@ -9,6 +9,8 @@
   --line: #2a3247;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   line-height: 1.6;
+  /* Symbols such as ↗ and ✦ stay as text glyphs instead of switching to colour emoji fonts (for example on Linux). */
+  font-variant-emoji: text;
   color: var(--text);
   background: var(--bg);
 }
