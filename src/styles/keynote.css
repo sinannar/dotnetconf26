@@ -165,15 +165,34 @@ body.keynote { scrollbar-width: none; }
   max-width: 100%;
   margin: .8rem 0 1.2rem;
   font-size: clamp(3rem, 9.5vw, 7.5rem);
-  line-height: .96;
-  letter-spacing: -.07em;
-  overflow-wrap: anywhere;
+  font-weight: 750;
+  line-height: 1.02;
+  /* Tight but readable tracking; heavier negative spacing made long titles run together. */
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .opening-title {
   background: linear-gradient(112deg, #fff 12%, #c8edff 48%, #70d7ff 72%, #7ff5df 100%);
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* Slide and card titles share the opening gradient; Aspire slides lean towards teal. */
+.scene-content h2,
+.scene-overview h2,
+.card-title {
+  --title-gradient: linear-gradient(112deg, #fff 8%, #d6f1ff 40%, #8fdcff 72%, #7ff5df 100%);
+  width: fit-content;
+  background: var(--title-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.card-title { display: block; }
+.theme-aspire h2, .section-aspire .card-title {
+  --title-gradient: linear-gradient(112deg, #fff 8%, #d4fbf4 40%, #77f1dc 72%, #8fd8ff 100%);
 }
 
 .opening-subtitle,
@@ -359,7 +378,7 @@ kbd {
 .highlight-footer { color: #bcb7cc; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .card-index { color: #8fdcff; font-size: 1.3rem; letter-spacing: -.04em; }
 .card-type { margin-top: -.5rem; }
-.card-title { font-size: clamp(1.25rem, 2vw, 1.65rem); font-weight: 720; letter-spacing: -.04em; line-height: 1.2; }
+.card-title { font-size: clamp(1.25rem, 2vw, 1.65rem); font-weight: 700; letter-spacing: -.012em; line-height: 1.22; text-wrap: balance; }
 .card-description { max-width: 42rem; color: #c3c4d0; font-size: .94rem; line-height: 1.55; }
 .card-arrow { align-self: flex-end; color: #90dcff; font-size: 1.15rem; }
 .section-card .card-arrow { position: absolute; top: 1.35rem; right: 1.4rem; }
@@ -639,7 +658,7 @@ kbd {
 .section-aspire { border-color: #3ac9c24a; background: linear-gradient(145deg, #102c30ed, #11121ad9); }
 .section-dotnet .brand-card-index { color: #8ed8ff; letter-spacing: -.08em; }
 .section-aspire .brand-card-index { color: #8ce8e0; font-size: 1.65rem; }
-.scene-content h2 { margin: .55rem 0 .85rem; font-size: clamp(2.3rem, min(5.4vw, 9vh), 5.4rem); }
+.scene-content h2 { margin: .55rem 0 .9rem; font-size: clamp(2.1rem, min(4.6vw, 8vh), 4.6rem); font-weight: 720; line-height: 1.06; letter-spacing: -.022em; }
 .scene-content .scene-summary { max-width: 52rem; font-size: clamp(1.02rem, min(1.45vw, 2.5vh), 1.45rem); }
 .scene-content.scene-solo .scene-inner { grid-template-columns: minmax(0, 70rem); justify-content: center; }
 .scene-content .scene-reveals { gap: .5rem; margin: 1.25rem 0; }
@@ -670,15 +689,15 @@ kbd {
 .theme-aspire .scene-reveals .inline-code { border-color: #39d0c33d; color: #d4fbf6; }
 /* Code in titles: monospace in the chapter accent, without a box, so large headings stay clean. */
 .scene h2 .inline-code, .card-title .inline-code {
-  color: var(--chapter-accent, #8ed8ff);
+  color: #c4b5ff;
+  -webkit-text-fill-color: #c4b5ff;
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: .74em;
+  font-size: .8em;
   font-weight: 600;
-  letter-spacing: -.05em;
-  word-spacing: -.3em;
+  letter-spacing: -.02em;
+  word-spacing: -.15em;
 }
-.card-title .inline-code { font-size: .9em; letter-spacing: -.03em; word-spacing: -.15em; }
-.section-aspire .card-title .inline-code { color: #8ce8e0; }
+.card-title .inline-code { font-size: .9em; letter-spacing: -.01em; word-spacing: -.1em; }
 .text-link { color: #92dcff; text-underline-offset: .25em; }
 /* The update link sits in the same bottom-right spot on every content slide, aligned to the content edge. */
 .scene-content > .scene-footer-link { justify-self: end; margin-top: 1rem; }
